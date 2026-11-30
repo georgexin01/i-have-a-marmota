@@ -1,8 +1,14 @@
-# Godot 4+ specific ignores
-.godot/
+# Back up project Markdown and this policy file.
+*
+!*/
+!*.md
+!/.gitignore
+
+# Keep game assets, reference art, and local output out of the backup.
+/.godot/
+/.codex-attachments/
 /android/
-/reference/
 /assets/
+/builds/
 /imports/
-/game/
-/tools/
+/reference/art/
