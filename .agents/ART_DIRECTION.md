@@ -22,6 +22,7 @@ Use the mascot's detail at feature sizes. Simplify surfaces that sit behind the 
 - Give acorn, berry, mushroom and pine cone different silhouettes and values. Leave the tile face blank in the source and layer symbols separately. Check each composition at actual mobile sizes in normal, blocked and selected states. Use a shape or border change along with color feedback.
 - Keep the background a quiet alpine pantry surface with detail at its edges. Reserve the board center and controls for legibility. Keep UI text in Godot for localization.
 - Generate new artwork with the anime mascot as palette and rendering reference. Use the approved tile as geometry reference for later tile designs. Keep source art, previews and prompts in the [reference library](../reference/README.md).
+- Keep title wallpapers wide, with the mascot and central tile activity inside the portrait-safe crop. The top needs room for the title and the bottom for game controls. Match the [five wallpaper briefs](PANTRY_IMAGE_ASSETS.md#generation-prompt-set) when extending the set.
 
 ### Suggested next prompts
 

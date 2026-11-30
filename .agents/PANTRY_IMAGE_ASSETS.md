@@ -6,25 +6,28 @@ The offline first playable uses separate 2D raster textures generated with ChatG
 
 | Resource | Use in Godot | Import or geometry |
 |---|---|---|
-| [Pantry backdrop](../game/art/pantry-background.png) | Full-bleed woodland scenery and fireflies on Home | 941 × 1672 RGB. Full-rect TextureRect with aspect cover |
+| [Maple sunrise](../game/art/title-maple-sunrise.jpg), [alpine lake](../game/art/title-alpine-lake.jpg), [orchard picnic](../game/art/title-orchard-picnic.jpg), [lantern hollow](../game/art/title-lantern-hollow.jpg), [first snow](../game/art/title-first-snow.jpg) | Five random wide wallpapers for startup and Home. Their decorative strips display the 40-face palette across the five scenes | 1421 × 800 RGB JPEG, 194,754–199,918 bytes each. Portrait gameplay uses a center crop |
+| [Earlier pantry backdrop](../game/art/pantry-background.png) | Previous portrait Home background | 941 × 1672 RGB source |
 | [Earlier board frame](../game/art/pantry-board-frame.png) | Previous carved frame design | 1024 × 1536 RGBA. Kept as an art resource after switching gameplay to a borderless white field |
 | [Enamel button](../game/art/pantry-button.png) | Primary, secondary, hover and pressed actions throughout the offline app | 2173 × 724 RGBA. Atlas region `Rect2(4,173,2162,400)`. Uses a theme tint per state and a separate focus outline |
 | [Dialog panel](../game/art/pantry-dialog.png) | Frame and interior for stage selection, pause, restart confirmation, stage clear and deadlock | 1122 × 1402 RGBA. Atlas region `Rect2(12,27,1096,1352)`. The panel stretches with the dialog contents |
 | [Ceramic shards](../game/art/ceramic-shards.png) | Original fragments for the matched-tile collision | Four alpha sprites in a 384 × 384 atlas. Ivory glazed faces, amber edges and dark teal accents. Godot animates the individual fragments from both impact positions |
 | [Firefly burst](../game/art/pantry-match-spark.png) | Earlier match-clear art | Transparent, centered sprite retained for future effects |
-| [Woodland sprig](../game/art/pantry-woodland-doodle.png) | Two mirrored botanical accents around the Home actions | 1254 × 1254 RGBA. Each TextureRect ignores pointer input |
+| [Woodland sprig](../game/art/pantry-woodland-doodle.png) | Previous Home accents | 1254 × 1254 RGBA source |
 | [Grass clump](../game/art/pantry-grass.png), [clover doodle](../game/art/pantry-clover.png) | Two grass accents and a delicate clover with a yellow flower on white | Transparent PNGs. Each TextureRect uses alpha 0.2 and ignores input |
 | [Enamel cup](../game/art/symbol-enamel-cup.png) | Symbol E from tier 1 | 1254 × 1254 RGBA |
-| [Alpine flower](../game/art/symbol-alpine-flower.png) | Symbol F from tier 2 | 1536 × 1024 RGBA |
-| [Honey jar](../game/art/symbol-honey-jar.png) | Symbol G from tier 3 | 1254 × 1254 RGBA |
-| [Fern leaf](../game/art/symbol-fern-leaf.png) | Symbol H from tier 4 | 1254 × 1254 RGBA |
-| [Peach](../game/art/symbol-peach.png), [carrot](../game/art/symbol-carrot.png) | Symbols I and J in tiers 5 and 6 | Transparent shapes sized for the densest board |
-| [Endless symbol atlas](../game/art/symbol-endless-atlas.png) | Symbols K–V in later generated stages | 1448 × 1086 RGBA. Godot creates 12 atlas regions in a 4 × 3 grid |
+| [Alpine flower](../game/art/symbol-alpine-flower.png) | Symbol F | 1536 × 1024 RGBA |
+| [Honey jar](../game/art/symbol-honey-jar.png) | Symbol G | 1254 × 1254 RGBA |
+| [Fern leaf](../game/art/symbol-fern-leaf.png) | Symbol H | 1254 × 1254 RGBA |
+| [Peach](../game/art/symbol-peach.png), [carrot](../game/art/symbol-carrot.png) | Symbols I and J | Transparent shapes sized for the densest board |
+| [Endless symbol atlas](../game/art/symbol-endless-atlas.png) | Symbols K–V in later stages | 1448 × 1086 RGBA. Godot creates 12 atlas regions in a 4 × 3 grid |
+| [Early fruits](../game/art/pantry-fruit-early.png), [late fruits](../game/art/pantry-fruit-late.png) | Eighteen new faces. Cherries, orange, bananas and fig appear in Stage 1 | Two 384 × 384 RGBA atlases with 3 × 3 grids, 146,502 and 133,474 bytes |
+| [In-board arrow](../game/art/pantry-hint-arrow.png) | Small gold directional hint animated by Godot | 160 × 101 RGBA, 8,495 bytes |
 | [Stage tile](../game/art/stage-tile.png), [padlock](../game/art/stage-lock.png) | Square stage buttons and centered locked stage state | Shared tile source with a gold current tint and gray locked tint. Lock renders from a separate alpha image |
 | [Hint](../game/art/tool-gold-hint.png), [Undo](../game/art/tool-gold-undo.png), [Shuffle](../game/art/tool-gold-shuffle.png) | Centered gold board-tool icons | Original generated gold-enamel glyphs on equal transparent canvases. Godot draws matching rounded gold plates, a neutral disabled state and smaller charge counts |
-| [Autumn maple atlas](../game/art/transition-maple-autumn.png), [spring maple atlas](../game/art/transition-maple-spring.png) | Stage-switch curtain | Six warm leaves in a 3 × 2 atlas. The lime and sage silhouettes use a 2 × 1 atlas |
+| [Runtime leaf atlas](../game/art/transition-maple-batch.png) | Batches all ten leaf sprites in one texture | 1024 × 768 RGBA in a 4 × 3 grid. Sources include the [autumn](../game/art/transition-maple-autumn.png) and [spring](../game/art/transition-maple-spring.png) atlases |
 | [Sugar maple](../game/art/transition-maple-sugar.png), [trident maple](../game/art/transition-maple-trident.png) | Two additional light-green leaves in the stage-switch curtain | Separate 384 × 384 transparent PNGs generated in ChatGPT. Sugar maple is 139,144 bytes and trident maple is 111,149 bytes |
-| [256 px mascot sprite sheet](../assets/art/marmota/marmota-idle-anime-256.tres) | Stage Clear mascot loop | Twelve frames at 10 fps. Home uses the high-resolution still |
+| [256 px mascot sprite sheet](../assets/art/marmota/marmota-idle-anime-256.tres) | Stage Clear mascot loop | Twelve frames at 10 fps |
 | [Marmota launcher icon](../game/art/marmota-launcher.png) | Android launcher and system launch image | The original mascot is centered on a 192 × 192 transparent canvas. A 104 px art height keeps the silhouette inside Android's circular mask. [Android splash icon dimensions](https://developer.android.com/develop/ui/views/launch/splash-screen#splash_screen_dimensions) |
 
 [Main.tscn](../game/Main.tscn) owns the layout, white playfield, grass placement, image-backed button theme and menus. [puzzle_board.gd](../game/puzzle_board.gd) owns the tile art, arrow and generated match effect. Existing artwork supplies [the anime marmota](../assets/art/marmota/marmota-mascot-anime-v2.png), the [upright tile base](../assets/art/tiles/tile-body-mahjong-tall-v2.png) and separate [acorn](../assets/art/tiles/symbol-acorn-anime-v1.png), [berry](../assets/art/tiles/symbol-berry-anime-v1.png), [mushroom](../assets/art/tiles/symbol-mushroom-anime-v1.png) and [pine cone](../assets/art/tiles/symbol-pine-cone-anime-v1.png) symbols. The app also loads the revised v3 tile base when present locally. Grid targets, focus highlights, text, modal dimming and layout containers use native Godot UI.
@@ -33,7 +36,11 @@ The new PNGs are stored under `game/art/` alongside the scene. Check the [art di
 
 ## Generation prompt set
 
-Each asset was generated separately using the built-in ChatGPT ImageGen tool. Use these briefs for consistent variants.
+The original artwork was generated with built-in ChatGPT ImageGen. Use these briefs for consistent variants.
+
+- Title wallpapers — Paint wide 16:9 anime key art with the amber marmot, moss-teal neckerchief, ivory and teal mahjong pieces, and recognizable produce. Place key figures and tile activity in the central 34% for the portrait crop. Keep title text and buttons out of the source art. Use a maple glade at sunrise, alpine lake after rain, orchard picnic, lantern-lit burrow and alpine first snow.
+- Fruit atlases — Paint centered silhouettes in a 3 × 3 grid on transparent alpha with warm upper-left light and no tile underneath. Early order is cherries, orange wedge, bananas, fig, kiwi, watermelon, pineapple, avocado, pomegranate. Late order is mango, raspberry, starfruit, blackberry, coconut, guava, plum, blueberry, persimmon.
+- Hint arrow — Paint one short, right-facing gold-enamel arrow with a deep-green outline and an attached highlight on actual alpha. Make it legible near 22 × 14 px. Godot supplies orientation, drift and fade.
 
 - Backdrop — Full-bleed 9:16 portrait alpine clearing at twilight with dark pines, sage moss and distant mountain mist. Keep the central 75 percent almost empty and dark spruce to support ivory tiles and cream type. Paint small acorn caps, ferns, pine sprigs and gold fireflies at the perimeter. Keep art upright and omit any text, character, board, tile or interface.
 - Board — Straight front-facing walnut rectangle, 0° tilt, thin muted old-brass rim, engraved botanical curls on four corners and a quiet blackened forest-green recessed center. Fine anime-style highlights, thin regular border, no slots, tile symbols or lettering. Transparent exterior.

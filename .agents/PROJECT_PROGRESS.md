@@ -9,6 +9,13 @@
 
 ## Current milestone · 2026-11-30
 
+- The picked tile alone matches. Godot Mobile/D3D12 checked all four approach directions, nearest-match selection, a companion-only miss, fractional touch drag, the ceramic collision and save replay at 432 × 769 and 360 × 800. The new gold hint arrow kept repeating until a move committed.
+- Two columns and two rows were added to every grid tier. Stage 1 starts with 68 tiles and nine face types, including cherries, orange, banana and fig. Stage 79 reaches 40 face types. The maximum grid is 16 × 22. The Godot campaign verifier passed 10,001 distinct layouts, 1,183,866 clears and 760 single-pair halfway checkpoints. Older active attempts restart on the updated layout with prior unlocks retained.
+- Startup picks one of five wide illustrated wallpapers, excluding the previous selection. Each has the marmot and eight of the actual gameplay faces across its decorative strip. The 1,800-leaf transition lasts about 2.8 seconds. At the two portrait test sizes, covered frames were pixel-identical over cyan and magenta. See the [asset inventory and prompt set](PANTRY_IMAGE_ASSETS.md).
+- Thirty-two seeded shuffles produced different layouts with mixed pair orientations, moved every tile and replayed to an empty board. The animation launches quickly and settles over about 3.4 seconds.
+
+## Previous gameplay and visual milestone · 2026-11-30
+
 - Verified the wind-driven maple curtain on Windows Mobile/D3D12 at 432 × 769 and 360 × 800. The visual probe counted 300 leaves, including 19 lime, 19 sage, 19 sugar maple and 18 trident maple. Every two consecutive rows include all four green designs. The stage swapped after full cover and the full effect took 1.30–1.32 seconds. See the [fall](../reference/art/gameplay/maple-wind-falling-432.png), [covered frame](../reference/art/gameplay/maple-wind-covered-432.png) and [reveal](../reference/art/gameplay/maple-wind-reveal-432.png).
 - The shuffle settled in 1.60–1.63 seconds with three full turns per tile and an eased landing. The same render checks captured the [drag outline](../reference/art/gameplay/pantry-drag-glow-432.png) and [pair-clear motes](../reference/art/gameplay/pantry-match-motes-432.png). The [visual effects guide](VISUAL_EFFECTS.md) records ambient light, shadows, borders, glow, gradients and particles, with repeat checks at each visual milestone.
 - The updated Godot verifier replayed 10,001 layouts, 929,645 clears and 760 forced-pair checkpoints through both the resolver and the free-drag replay path. The [request tracker](REQUEST_TRACKER.md) records the latest decisions and the earlier requests they supersede.
