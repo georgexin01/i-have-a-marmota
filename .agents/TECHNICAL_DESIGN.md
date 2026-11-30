@@ -12,7 +12,7 @@ The main pair slide game is implemented. The table below captures the app and it
 
 ## On-board slide contract
 
-Represent cells with `Vector2i` and stable tile IDs. Capture one pointer. Determine the group from occupied cells immediately ahead and clamp to the empty corridor. Show continuous travel and calculate the candidate match only when the rounded request changes. At release the evaluator checks clear cardinal lines at the requested stop and earlier reachable stops. Retry rebuilds the starting layout from the stage seed. The [pair slide rules](PAIR_SLIDE_GAMEPLAY.md) define game choices, [group drag cases](GROUP_DRAG_CASES.md) record outcomes and the [Godot workflow](GODOT_PAIR_SLIDE_WORKFLOW.md) maps them to code and verification.
+Represent cells with `Vector2i` and stable tile IDs. Capture one pointer. Determine the group from occupied cells immediately ahead and clamp to the empty corridor. Show continuous travel and recalculate the candidate when the rounded request changes. At release the evaluator checks the picked tile's nearest visible partner along the cardinal lines at the exact stop. Retry rebuilds the starting layout from the stage seed. The [pair slide rules](PAIR_SLIDE_GAMEPLAY.md) define game choices, [group drag cases](GROUP_DRAG_CASES.md) record outcomes and the [Godot workflow](GODOT_PAIR_SLIDE_WORKFLOW.md) maps them to code and verification.
 
 ## Tray tap and resolution contract
 
@@ -25,8 +25,10 @@ Use `InputEventScreenTouch` and desktop pointer through a single path or configu
 
 ## Portrait, language and polish
 
-- The logical canvas is 480 × 854 with `canvas_items` and `expand`. For Android safe-area work, determine the safe rectangle from the actual display and convert it to root coordinates before applying insets. Test tall, near-16:9 and tablet proportions.
+- The logical canvas is 480 × 854 with `canvas_items` and `expand`. On Android, [Main](../game/main.gd) converts the display safe rectangle to root coordinates using the viewport transform. The Home actions, stage picker, board/HUD and modal content respect those insets. The background and maple curtain still fill the canvas. Insets refresh at startup, on resize and on returning to the app. [Godot display safe area](https://docs.godotengine.org/en/4.7/classes/class_displayserver.html#class-displayserver-method-get-display-safe-area)
 - Use stable translation keys and Godot translation resources from a UTF-8 CSV or PO. Start by testing `en` and `zh_CN`, including CJK fallback, a long string and missing-key behavior. Add further locales once the layout survives expansion and wrapping. Tile faces should read without embedded text.
+- [Simplified Chinese strings](../game/locale/zh_CN.po) are applied by Godot. Translate format patterns before adding stage numbers or tool counts. Home switches locales and stores the setting in `user://marmota_preferences.cfg`, separate from campaign progress.
+- [Marmota Sans SC](../game/locale/MarmotaSansSC.ttf) is the 580-weight, 214-glyph Noto Sans SC subset shipped with the game. When adding Chinese strings, rebuild the glyph subset from the UTF-8 PO plus ASCII and UI punctuation. Keep the font family name `Marmota Sans SC` and the [SIL OFL notice](../game/locale/NotoSansSC-OFL.txt) in source and exports. Check new glyphs at 360 × 800. [Noto Sans SC source](https://github.com/google/fonts/tree/main/ofl/notosanssc)
 - Use a raised bevel and soft offset shadows for 2.5D, a short lift on pick, tray movement and a restrained match response. Offer separate music/SFX controls and a reduced-motion option when polish is implemented. Do not rely on hue alone to signal focus or blocked state.
 - Track input response, startup time, frame time and memory on one representative Android device first. Set budgets after measuring it. Desktop render and headless checks have different coverage.
 

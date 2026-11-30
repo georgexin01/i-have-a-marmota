@@ -2,6 +2,8 @@
 
 The offline build has the portrait home, stage picker, board, pause, free restart, stage-clear and deadlock dialogs. The picker displays 20 square stages in five columns and four rows. It opens near the highest unlock, leaves earlier stages available and disables gray future stages with a centered padlock. Header arrows browse other stages. The only button beneath the grid is **Reset All Stages**. Confirming the separate dialog clears local unlocks and the saved attempt. Cancel returns to the same grid. Settings, Google rewarded retries and online ranking are future work.
 
+Click or tap the dimmed backdrop to dismiss the open popup. The stage picker returns Home. Reset and stage-switch confirmations return to the same picker page. Pause and restart confirmation resume the attempt. Stage Clear and deadlock results return Home. A tap inside the popup stays with the popup, and a backdrop tap is consumed before it can reach the screen below.
+
 ## Portrait screens
 
 | Screen or state | Contents and primary action |

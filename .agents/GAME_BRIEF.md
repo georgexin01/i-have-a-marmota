@@ -21,7 +21,7 @@ Original uploads are identifiable by filenames `image-1.png` through `image-6.pn
 
 ## First playable prototypes
 
-1. Start on a white 8 × 10 board with 46 tiles, a few botanical accents and minimal text. The first 120 stages grow to 14 × 20 with periodic dips. On-demand generation continues through 10,000 and beyond. Drag in one of four directions to find a matching symbol along an unobstructed line. Every opening requires a slide for its first match.
+1. Start on a white 10 × 12 board with 68 tiles and nine symbols. The first 120 stages grow to 16 × 22 and 40 symbols, with periodic grid dips. On-demand generation continues through 10,000 and beyond. Release the picked tile to match its nearest visible partner in any of the four directions. Every opening requires a slide for its first match.
 2. Keep the earlier layered board and seven-slot matching tray available as a comparison. Its move rules differ from the slide board's.
 3. Once the interaction is chosen, author an easy teaching level and a distinct harder board. Track their solution traces. Defer boosters until core readability and rules are established.
 

@@ -7,7 +7,7 @@ Run [Main.tscn](../game/Main.tscn) with F5 in the active Godot project. Choose *
 | File | Responsibility |
 |---|---|
 | [puzzle_rules.gd](../game/puzzle_rules.gd) | Build occupancy from rows, calculate one contiguous lane, resolve a move without mutating the input board, and enumerate immediate legal moves |
-| [puzzle_board.gd](../game/puzzle_board.gd) | Draw the editor board preview, convert GUI input to grid coordinates, capture a pointer, preview the selected group, commit the approved board and animate the cleared pair |
+| [puzzle_board.gd](../game/puzzle_board.gd) | Draw the editor board preview, convert GUI input to grid coordinates, capture a pointer, preview the selected group, commit the approved board and animate its single clear |
 | [stages.gd](../game/stages.gd) | Stage IDs and layout revision |
 | [campaign data](../game/campaign_data.gd), [generator](../tools/generate_campaign.py) | First 120 original layouts and winning replays |
 | [procedural stages](../game/procedural_stages.gd), [challenge recipes](../game/forced_stage_data.gd) | On-demand seeded layouts, verified reflections, symbol splitting and forced checkpoints |
@@ -23,11 +23,11 @@ Open Main.tscn in **2D** to edit layout. The scene initially shows an editor-onl
 
 ## Add or revise a stage
 
-1. Adjust the [generator](../tools/generate_campaign.py) and run `python tools/generate_campaign.py` from the repo. Its six tiers have five through ten symbols. New faces are I peach and J carrot. Each original opening must have a clear corridor for a slide and zero already-connected equal symbols.
-2. Add a replay using `[column, row, direction_x, direction_y, requested_cells]`. Zero is the first row and column. On a small board, construct and manually replay the intended solution. For a dense board, work backward from the cleared state by inserting same-symbol pairs and optionally moving companions back into their original group cells.
+1. Adjust the [generator](../tools/generate_campaign.py) and run `python tools/generate_campaign.py` from the repo. The palette grows from nine through 40 symbols independently of the six grid tiers. Each original opening must have a clear corridor for a slide and zero already-connected equal symbols.
+2. Add a replay using `[column, row, direction_x, direction_y, exact_cells]`. Zero is the first row and column. On a small board, construct and manually replay the intended solution. For a dense board, work backward from the cleared state by inserting same-symbol pairs and optionally moving companions back into their original group cells.
 3. Check each reverse step by calling the forward resolver. Keep the step only if both removals and every surviving cell match the prior state. To introduce new symbols on an existing stage, record which starting IDs each successful move removes, replace both members of one or more pairs together, then replay and compare the same cells and outcome.
 4. Run the [campaign verifier](../tools/verify_campaign.gd). It replays through Stage 10,001 by default and checks distinct openings, even counts, tier transitions and exactly one legal pair at each challenge checkpoint. Assess difficulty by human playtest. Example command follows.
-5. Preserve stage IDs for existing saves. Bump the revision when opening data, matching or seeded shuffle behavior changes. Older attempts start again from the revised opening with existing unlocks. Save records are accepted swipe commands and `["shuffle", seed]` entries. Confirmed reset replaces the saved state via a same-directory temporary file. [Godot DirAccess](https://docs.godotengine.org/en/4.7/classes/class_diraccess.html#class-diraccess-method-rename-absolute)
+5. Preserve stage IDs and existing replay formats. Bump the revision for incompatible changes to opening data or seeded shuffles. A release uses `["selected_match", column, row, direction_index, exact_cells]`. Incompatible active attempts restart on the resized board while unlocks remain. Confirmed reset replaces the saved state via a same-directory temporary file. [Godot DirAccess](https://docs.godotengine.org/en/4.7/classes/class_diraccess.html#class-diraccess-method-rename-absolute)
 
 ```powershell
 $godot = 'D:\Program Files\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe'

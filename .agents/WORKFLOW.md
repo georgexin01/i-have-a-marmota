@@ -24,7 +24,7 @@ Use the [project skill](skills/marmota-godot-2d/SKILL.md) during implementation 
 | 6. Release candidate | Android debug APK, device sign-off and signed release package when requested. Evaluate iOS separately | Verify app ID, templates, build version, install, offline launch and performance on the actual target. Keep signing material out of the repository |
 | 7. Handoff and iterate | Current milestone, decisions, next risk and compact evidence log | Record engine build, level ID/seed, device or host, exact launch and outcome. Recheck gates affected by changes |
 
-When art feedback changes hit targets or occlusion, rerun the input and board checks. For a new tool, compare native CLI and the candidate against the same small task before adopting it. A visible prototype, a headless pass and a device build each prove different parts of the workflow.
+When art feedback changes hit targets or occlusion, rerun the input and board checks. At each milestone with visual changes, compare the captures and repeat the [visual effects review](VISUAL_EFFECTS.md). For a new tool, compare native CLI and the candidate against the same small task before adopting it. A visible prototype, a headless pass and a device build each prove different parts of the workflow.
 
 ## First playable build order
 
@@ -33,7 +33,7 @@ The main game is on-board pair sliding. The tray remains a separate comparison f
 ### On-board slide
 
 1. Open [Main.tscn](../game/Main.tscn) in the 2D editor and run the [endless campaign](../game/stages.gd). Follow the [four-direction input contract](PAIR_SLIDE_GAMEPLAY.md) and [Godot pair slide workflow](GODOT_PAIR_SLIDE_WORKFLOW.md).
-2. Replay the [group drag cases](GROUP_DRAG_CASES.md) when changing rules, board geometry or input. Verify pause and app resume on Android. Playtest the 8 × 10 opening and measure finger targeting on the 14 × 20 grid.
+2. Replay the [group drag cases](GROUP_DRAG_CASES.md) when changing rules, board geometry or input. Verify pause and app resume on Android. Playtest the 10 × 12 opening and measure finger targeting on the 16 × 22 grid.
 3. Continue the [offline menus and retries](PLAYER_FLOW_AND_RETRIES.md) work and review [generated artwork](PANTRY_IMAGE_ASSETS.md) at gameplay scale. Test the reserved AdMob adapter on a device once offline play is approved. Prototype the [Sheets and Apps Script ladder](LEADERBOARD_SHEETS.md) independently using a test workbook and test accounts when online work begins.
 
 ### Tray comparison

@@ -17,6 +17,7 @@ Read [Project progress](PROJECT_PROGRESS.md) with this index at startup. Load th
 | Mascot, tile texture, ImageGen prompt or optional Blender asset | [Art pipeline](ART_PIPELINE.md) |
 | Main anime standard, mahjong proportions, animation look and palette | [Visual direction](ART_DIRECTION.md) |
 | Generated portrait backdrop, UI skins, board, effects and prompt set | [Pantry image assets](PANTRY_IMAGE_ASSETS.md) |
+| Lighting, borders, glow, gradients, particles and transition reviews | [Visual effects](VISUAL_EFFECTS.md) |
 | Choose free tutorials, assets, skills, test tools or editor integrations | [Research catalog](RESEARCH_CATALOG.md) |
 | Reuse a SinProject process or establish evidence for a handoff | [SinProject transfer](SINPROJECT_TRANSFER.md) |
 

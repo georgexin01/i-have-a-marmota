@@ -33,6 +33,12 @@ Open the publisher's WeChat link or use a recording where the publisher and mode
 4. Record win, loss, timeout or no-legal-move behavior; retry and compare the board. Capture each visible boost, where it applies, and whether it restores a move, changes the board, or merely points to a candidate.
 5. Record tower progress, modes, rewards and social prompts separately from the puzzle. Label unseen cases unverified. Do not infer generator logic, win rates, runtime or server behavior from a UI capture.
 
+### Player-captured drag and impact references
+
+Reviewed all 15 screenshots, `1000030197.jpg` through `1000030211.jpg`, from the three user-provided batches. The early frames labeled `第 1 层` show a packed board with several corridors. `0198` shows a shifted column with the yarn tile highlighted. `0199` and `0204` show adjacent rake and pea pairs with one tile highlighted. `0200`–`0202` show different positions for the highlighted bag and its row neighbors. `0203` shows a selected fence beside a tomato, so that still gives no evidence of a match through the tomato. `0205`–`0206` show a selected chicken and shifted tiles in its column. `0207`–`0210` show the fragments in several areas of the board. `0211` shows two neighboring tile faces visibly cracked before they disappear.
+
+The stills establish positions, highlight treatment and fragment appearance. The user's play notes specify the gesture order, the fixed drag axis, reversal, the snap-back after a miss and the selected tile's automatic approach on release. Marmota uses its own timings and materials. The exact timing and input path of any individual screenshot are unverified.
+
 ## Engine and language for Marmota
 
 | Shipping target | Fit |
