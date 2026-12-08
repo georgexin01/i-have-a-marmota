@@ -21,7 +21,7 @@ Original uploads are identifiable by filenames `image-1.png` through `image-6.pn
 
 ## First playable prototypes
 
-1. Start on a white 10 × 12 board with 68 tiles and nine symbols. The first 120 stages grow to 16 × 22 and 40 symbols, with periodic grid dips. On-demand generation continues through 10,000 and beyond. Release the picked tile to match its nearest visible partner in any of the four directions. Every opening requires a slide for its first match.
+1. Start on a white 10 × 12 board with 118 tiles and 20 symbols, including four animated Marmota variants. A fresh attempt randomizes the opening and keeps identical tiles apart horizontally and vertically. Two open cells allow the first move, with one additional open cell on odd-area boards. Each layout has a verified route to empty. Add one symbol per stage through Stage 37, then space new faces across the middle and late campaign to reach 65 kinds at Stage 165. The grid grows every three stages from Stage 2 to 20, with later increases at Stages 35, 55 and 80. The campaign continues beyond Stage 10,000 with a 14 × 18 grid cap.
 2. Keep the earlier layered board and seven-slot matching tray available as a comparison. Its move rules differ from the slide board's.
 3. Once the interaction is chosen, author an easy teaching level and a distinct harder board. Track their solution traces. Defer boosters until core readability and rules are established.
 

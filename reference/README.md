@@ -1,14 +1,15 @@
 # Marmota reference assets
 
-This folder holds source concepts, GIF previews and design fixtures. Godot skips it via `.gdignore`. Game textures and the ready-to-load pixel animation are under `assets/art/`.
+This folder holds selected art previews, GIFs and design fixtures. Full-resolution originals and retired variants are in the verified recovery archive. See the [mobile image budget](../.agents/PANTRY_IMAGE_ASSETS.md#mobile-image-budget). Godot skips it via `.gdignore`. Game textures and the ready-to-load pixel animation are under `assets/art/`.
 
 | Reference | State | Intended use |
 |---|---|---|
-| [Anime marmota v2](art/marmota-mascot-anime-v2.png) | User-selected quality reference | 1145 × 1374 transparent source. [Godot texture](../assets/art/marmota/marmota-mascot-anime-v2.png) |
+| [Anime marmota v2](art/marmota-mascot-anime-v2.png) | User-selected quality reference | Approved art from the 1145 × 1374 master. [Godot texture](../assets/art/marmota/marmota-mascot-anime-v2.png) |
 | [Tall mahjong tile v3](art/mahjong-tile-tall-v3.png) | Refined portrait tile with richer ceramic shading and a deep teal wall | Blank source for layered icons. [Godot texture](../assets/art/tiles/tile-body-mahjong-tall-v3.png) |
-| [Pantry symbols](art/pantry-symbols-anime-v1.png) | Matching anime art set | Separate 512 × 512 RGBA Godot textures for [acorn](../assets/art/tiles/symbol-acorn-anime-v1.png), [berry](../assets/art/tiles/symbol-berry-anime-v1.png), [mushroom](../assets/art/tiles/symbol-mushroom-anime-v1.png), and [pine cone](../assets/art/tiles/symbol-pine-cone-anime-v1.png) |
+| Pantry symbols | Original study archived outside the project | Runtime 64 × 64 RGBA textures for [acorn](../assets/art/tiles/symbol-acorn-anime-v1.png), [berry](../assets/art/tiles/symbol-berry-anime-v1.png), [mushroom](../assets/art/tiles/symbol-mushroom-anime-v1.png), and [pine cone](../assets/art/tiles/symbol-pine-cone-anime-v1.png) |
 | Anime idle | Detailed mascot breathing loop | [128 px GIF](art/animation/marmota-idle-anime-128.gif), [256 px GIF](art/animation/marmota-idle-anime-256.gif), [128 SpriteFrames](../assets/art/marmota/marmota-idle-anime-128.tres), [256 SpriteFrames](../assets/art/marmota/marmota-idle-anime-256.tres) |
-| [Upright mahjong v3 PNG](art/mahjong-tile-upright-v3-preview.png) | Lossless 1024 × 1024 Godot render | Open the [static Godot scene](../assets/art/tiles/mahjong-tile-preview.tscn) and run it with F6. Compare with the [v2 render](art/mahjong-tile-upright-preview.png) |
+| [Upright mahjong v3 PNG](art/mahjong-tile-upright-v3-preview.png) | Lossless 1024 × 1024 Godot render | Open the [static Godot scene](../assets/art/tiles/mahjong-tile-preview.tscn) and run it with F6 |
+| [Settings menu background source](art/interface/settings-menu-background-source.png) and [menu icon source](art/interface/settings-menu-icon-source.png) | Generated 9:16 illustrated screen background and transparent enamel menu icon | Runtime-size exports are in [game art](../.agents/PANTRY_IMAGE_ASSETS.md#mobile-image-budget) |
 | [Slide board v1](design/slide-board-v1.json) | Original eight-tile layout | Explore on-board pair clearing. Replay one solution and three invalid moves |
 | [Teaching board v1](design/teaching-board-v1.json) | Original 12-tile layout with four scenarios | Convert to a Godot level resource when implementing the first playable. Exercise blocked pick, win, loss and a match in the last free slot |
 
@@ -16,11 +17,25 @@ This folder holds source concepts, GIF previews and design fixtures. Godot skips
 
 Built-in ChatGPT ImageGen. The user's wildlife photo collage guided anatomy. The generated anime marmota guided the following art. The game textures derive from the project originals. See the [visual direction](../.agents/ART_DIRECTION.md) before creating variants.
 
+### Settings menu art
+
+Created with built-in ChatGPT ImageGen on 2026-12-01. The portrait background uses warm-white paper, edge-only maple and pantry ornaments, and a small marmot and lantern in the lower-left corner; the open center remains clear for settings controls. The matching transparent menu icon is a round ivory enamel medallion with three moss-teal bars and a maple accent. The generated PNG sources are retained in `reference/art/interface/`; the Godot runtime derivatives are 480 × 854 JPEG and 128 × 128 PNG, each below 53 KB. No text is embedded in the images.
+
+**Background prompt**
+
+> Create one portrait 9:16 background illustration for the Settings screen of a polished mobile game. Style: detailed but calm hand-painted 2D anime illustration, warm autumn woodland pantry, consistent with a friendly amber marmot mascot and moss-teal accents. Background must read as mostly clean warm white / ivory paper (#fbf8ef), with very subtle paper grain, not dark and not a full landscape. Frame only the outer edges with delicate maple leaves, small clover and acorn motifs in muted gold, sage and teal. Put one small charming marmot sitting with a tiny lantern in the lower-left corner, occupying no more than 18% of the image; keep all center and right areas almost plain and bright so UI controls can sit there. Gentle soft shadows, elegant restrained ornament, strong legibility, no text, no letters, no logos, no icons, no buttons, no watermark. Full-bleed composition.
+
+**Menu icon prompt** — transparent background enabled.
+
+> One square transparent PNG icon asset for a mobile game's top-right Settings/Menu button. A single centered round warm ivory ceramic medallion with a subtle golden rim and soft short shadow. In the center, three bold horizontal deep moss-teal rounded bars, with one tiny orange maple leaf accent tucked beside the bottom bar. Polished hand-painted 2D anime game UI style matching a friendly marmot woodland pantry, simple high contrast silhouette that remains instantly legible at 40 pixels. Symmetrical, generous transparent padding, no letters, no words, no watermark, no extra objects, no background.
+
+**Maple launcher · 2026-12-01.** Created a full-bleed classic painting, an isolated teal-scarf marmot holding an ivory acorn tile, and a separate golden woodland. The prompt prioritizes a recognizable face and tile at launcher size. The original PNGs are retained on this host under `%LOCALAPPDATA%/MarmotaToolchain/icon-105/masters`. The [game asset guide](../.agents/PANTRY_IMAGE_ASSETS.md#mobile-image-budget) links all three exported images and their Android sizes.
+
 **Anime marmota v2**
 
 > Use case: illustration-story, reference-guided transformation. Create one original 2D anime-style marmot (土拨鼠, genus Marmota) mascot for the IHaveAMarmota mobile puzzle. Use the attached three-panel wildlife photo collage ONLY as zoological reference for silhouette, coloration and anatomy. The resulting image is a single newly drawn character, never a collage or a recreation of any photo composition. Pose the real marmot upright on its haunches, a balanced near-front three-quarter view, showing short forepaws held gently against the abdomen and a clearly visible short, broad rusty brown tail curving low to one side. Keep the reference animal's long stocky body, small closely set rounded ears against its head, broad blunt gray-brown muzzle and dark nose, sturdy hind paws, brown grizzled upper fur, warm cinnamon chest and grayish fur around the face. Small lively expressive eyes, a warm curious expression and slightly simplified proportions keep it cute without losing the marmot species. Render as clean hand-drawn 2D anime game key art: crisp dark brown outlines with careful line weight, flat warm colors, restrained two-tone cel shading, and a few tidy fur edge tufts; no 3D clay, no photographic texture. Use a simple solid teal neckerchief only as a small optional game accent, keeping the chest and silhouette visible. Full body, centered, isolated with ample padding on a truly transparent background. No text, badges, watermark, scenery, rocks, sheep, wool, horns, hooves or other characters.
 
-**Tall mahjong tile v2** edited from the [shorter tile concept](art/mahjong-tile-concept-v1.png).
+**Tall mahjong tile v2** edited from the archived shorter tile concept.
 
 > Use case precise-object-edit. Edit the attached blank ivory and muted teal mahjong-inspired game tile. Preserve its warm cream glaze, dark umber anime linework, rounded corners, soft top-left highlight and solid moss-teal base, and keep the face blank. Make two requested height changes: give the plain face a vertically elongated rectangular shape, approximately 4:5 face width to face height; thicken the visible teal front wall so it occupies about 13–17 percent of the whole block height and reads as a substantial traditional mahjong tile. Keep a clean low-angle overhead orthographic feel: centered face, straight parallel edges, front depth concentrated at the bottom, virtually no right or left tilt. Add tasteful cel-painted ceramic edge detail to match a high-detail anime game without busy patterns on the face. Crop with generous transparent padding on all sides. One tile, real alpha, no shadow outside the tile, no props, character, symbol, markings, letters, watermark or text.
 
@@ -30,13 +45,13 @@ Built-in ChatGPT ImageGen. The user's wildlife photo collage guided anatomy. The
 
 **Idle animation.** The 128 and 256 px frames use the full-detail anime mascot source with a consistent foot anchor and a shallow breathing scale curve. PNG preserves the original color/alpha better than the GIF preview format.
 
-**Tall mahjong tile v3** edited from [tall tile v2](art/mahjong-tile-tall-v2.png). Same 1122 × 1402 source dimensions. ImageGen redrew the ceramic shading and edge detail.
+**Tall mahjong tile v3** edited from archived tall tile v2. Same 1122 × 1402 source dimensions. ImageGen redrew the ceramic shading and edge detail.
 
 > Use case: precise-object-edit, high detail game art refinement. Refine the attached original tall blank mahjong tile sprite for high-quality detailed anime game art. Preserve its exact tall upright portrait silhouette, broad warm-ivory face, substantial deep moss-teal base, true overhead-aligned angle, straight parallel sides, 0 degrees in-plane rotation and zero sideways tilt, rounded corners, top-left lighting and actual transparent background. Improve craftsmanship: precise clean umber contours with disciplined line weight, subtle warm tonal transitions in the glazed ivory, a soft narrow highlight along the lip, gentle material shading in the deeper teal ceramic base, smoother curved corners and a crisp clean alpha edge. Keep its central face quiet, blank and well suited for an icon overlay. Your output is a single centered tile isolated on genuine transparent alpha with large padding. No new graphics on the tile, text, symbols, mascot, backdrop, visible tabletop, floor or outside shadow. Create additional authentic hand-painted material detail rather than a sharpened or interpolated copy. Preserve a refined illustrated anime finish consistent with the current source.
 
 ## Early mascot exploration
 
-- [Clay mascot concept v1](art/marmota-mascot-concept-v1.png), preserved from the first pass. The anime version owns current art direction.
+- Clay mascot concept v1, preserved in the recovery archive. The anime version owns current art direction.
 
 > Use case: stylized-concept. Create one original cute alpine marmota mascot concept for IHaveAMarmota, a portrait mobile mahjong-style tile puzzle. A seated, friendly marmot in a centered near-front view with a slight three-quarter turn, a broad pear-shaped silhouette, tiny round ears, tawny cinnamon fur, an ivory muzzle and belly, dark dot eyes, and two short front paws. A small teal neckerchief is its one signature accent. Render as smooth painted clay with a soft matte ceramic finish, a simple clean silhouette, restrained texture and consistent upper-left light. Keep the character readable at 96 pixels. Show its full body with ample padding on all sides, isolated on a genuinely transparent background. Single character only. No text, logo, props, tiles, terrain, frame, or surrounding cast shadow.
 

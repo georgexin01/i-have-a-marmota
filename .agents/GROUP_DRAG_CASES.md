@@ -8,12 +8,16 @@ This matrix defines the current Marmota rules. Read [pair slide gameplay](PAIR_S
 |---|---|
 | Press an occupied grid cell | Capture that pointer, highlight its tile and leave occupancy unchanged |
 | Press empty space, the margin, or a HUD control | No board gesture starts. Moving onto a tile later does not select it |
-| Tap and release, or travel below the threshold | Show the drag instruction. Retain all tiles and progress |
-| Start diagonally | Choose the dominant axis once. The tile stays in its original row or column throughout the drag |
-| Move across the other axis before release | Keep previewing on the locked axis |
+| Tap and release inside the board, with travel below the threshold | Clear the picked tile and an edge-sharing tile with the same symbol. The drag instruction appears if no match is available |
+| A tap finds matching partners at the same distance | Use up, right, down, left priority and commit one pair |
+| Start diagonally | Choose the dominant axis. Hold it until the pointer returns to the pickup point |
+| Move across the other axis away from the pickup point | Keep previewing on the locked axis, including when a blocked group has zero travel |
+| Return to the pickup point, then move perpendicular without lifting | Restore the old group in its original cells. Start a new group on the other axis. A matching release commits only that final group |
+| Drag back and release inside the pickup cell | Clear the target highlight and restore the group without recording a move |
 | Reverse on the same press | Return the original group toward its start. Crossing the press point previews the opposite group from the original state |
 | Second finger or a synthetic mouse event from the same touch | Do not start another board drag or replace the first pointer. Actual left-mouse drag follows the same rules |
-| Release beyond the board, OS cancels the captured touch, or layout resizes | Cancel the preview and leave occupancy unchanged |
+| Release a captured drag beyond the board or past the tile that stops the group | Scan from the clamped stop even when the pointer is beyond the board. A miss restores the preview |
+| OS cancels the captured touch or the layout resizes | Cancel the preview and leave occupancy unchanged |
 | Pause, restart, app background or focus loss during a drag | Cancel the preview. Resume uses the last committed cells |
 | Board is clearing a pair or showing a modal | Ignore new board gestures. Pause and restart controls remain available where applicable |
 
@@ -23,19 +27,22 @@ Coordinates are zero-based with x to the right and y down. A dot is an empty cel
 
 | Rule case | Expected outcome |
 |---|---|
-| The adjacent tile in the swipe direction is the same symbol | A zero-cell release clears the nearest partner at its original cell. The swipe direction breaks adjacent ties. If there is room to move, the adjacent tile can travel with the group |
+| Two identical tiles move together and touch along the selected scan direction | They can clear in their shifted cells. A different symbol in front blocks that scan |
 | One or more occupied tiles touch in front of the selection | Form a group from the selected tile through the end of the contiguous run. Every member translates by the same distance |
 | A tile sits behind the selected tile, in another lane, or beyond a gap | That tile remains stationary. A tile beyond the gap limits travel when reached |
-| A boundary or fixed tile leaves no empty cell ahead | The selected tile stays at its starting cell and checks for a visible partner in four directions |
+| A boundary or fixed tile leaves no empty cell ahead | The selected tile stays at its starting cell and scans in all four directions |
 | A swipe hits a blocking group or edge | Stop at the last reachable cell. Reversal is available on the locked axis |
 | A short directional swipe outside the dead zone | Round the travel to the nearest available cell. A directed contact can also clear a pair in place |
-| The picked tile aligns with a matching stationary tile | Read the first tile in each cardinal direction. Empty cells are transparent. Clear the picked tile and one partner |
-| Several visible partners fit the same tile | Clear the nearest. Break ties by swipe direction, then north, east, south, west |
-| A companion aligns with its own partner | The companion and its partner remain on the board. If the picked tile clears, its companions stay shifted. If only a companion aligns, the entire group returns |
-| The selected tile passes a valid match before release | The preview can highlight it. Release resolves the final snapped cell |
-| A possible partner appears while the finger is held down | Fade in a light partner highlight. Continue moving the group with the pointer up to the corridor boundary |
-| A release has no matching line | Restore all positions. Save no move and leave Undo and tool charges as they were |
-| A new original stage opens | No matching pair can already see each other along a clear row or column |
+| The picked tile aligns with an equal stationary tile across empty cells | Clear it if it is the first tile in that direction. Nearby diagonals may highlight and never clear |
+| Several visible partners fit the same tile | Prefer the pointer's side relative to the stop cell center, then its reverse, then the remaining two in up, right, down, left order. Near the center, use the last direction of travel. Highlight and commit one partner |
+| A companion aligns with its own partner | The companion and its partner remain on the board. The companion stays shifted when the picked tile clears from a shifted cell. It returns to its own starting cell when the picked tile clears from the origin or finds no match |
+| Release lands between cells | Scan from the nearest reachable cell first. If it misses, the fractional position prioritizes the closer side among the neighboring stops |
+| The nearest stop misses in a campaign drag | Check reachable stops one and two cells away on both sides of the locked axis, nearest first. Scan four ways from each candidate. Stop at the first matching partner and show only its highlight |
+| The lift event crosses a snap boundary without another drag update | Commit the last previewed match. Releasing inside the pickup cell still cancels |
+| Drag down to a banana at the bottom of the board with the other banana on either side | Highlight the sideways partner during the drag. On release, settle the group, move the picked banana sideways, and clear the pair with the ceramic impact |
+| A possible partner appears while the finger is held down | Fade in the selected partner highlight. The pointer can steer across the stop cell without changing the movement axis. When only one match exists, highlight it automatically |
+| No release candidate has a visible match | Restore all positions and leave the move history, Undo and tool charges as they were |
+| A new stage opens | Initial gaps allow the first slide. Every planned clear slides into edge-sharing contact with its partner |
 
 ### Group example
 
@@ -44,11 +51,11 @@ AB...
 ..AB.
 ```
 
-Drag A from (0,0) right two cells. A moves to (2,0) and clears with A at (2,1). The moved B stays at (3,0) and can be picked on the next move. A one-cell release returns both dragged tiles to their starting cells because the picked tile has no match.
+Drag A from (0,0) right two cells. A moves to (2,0) and clears with A at (2,1). The moved B stays at (3,0) and can be picked on the next move. A one-cell campaign release can also clear this pair through the extra stop check.
 
 ### Direct and blocked examples
 
-- `AA` clears when the left tile is dragged right, with zero translation.
+- `AA` clears in place. A full one-cell swipe on `AA.` clears after both tiles shift right. The saved action records the shifted pair and its stop.
 - `AB.Z.` forms the group A–B and permits only one step to the right. The gap leaves Z outside the group.
 - Rows `.A..` and `A.A.` let the A at (0,1) move right one cell. The forward A at (2,1) wins the tie against the north A at (1,0).
 - Rows `AB` and `BA` have no legal move and supply a deadlock fixture.

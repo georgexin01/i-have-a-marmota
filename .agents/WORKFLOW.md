@@ -26,6 +26,15 @@ Use the [project skill](skills/marmota-godot-2d/SKILL.md) during implementation 
 
 When art feedback changes hit targets or occlusion, rerun the input and board checks. At each milestone with visual changes, compare the captures and repeat the [visual effects review](VISUAL_EFFECTS.md). For a new tool, compare native CLI and the candidate against the same small task before adopting it. A visible prototype, a headless pass and a device build each prove different parts of the workflow.
 
+## Work from the latest decision
+
+1. Start from the matching row in the [index](INDEX.md) and open the owning note for the slice. Search the [request tracker](REQUEST_TRACKER.md) for a prior request and open the [handoff](PROJECT_HANDOFF.md) section if the same decision has changed before. Record which earlier decision the new request supersedes. Use references to extract observable mechanics, layout needs and art qualities. Create original layouts, assets and branding.
+2. Build one complete interaction before increasing the number of stages or assets. Keep legal moves and solution replay separate from pointer, animation and sprite code. For changes to generation, verify even symbols, legal openings, complete solutions, alternate seeds and save revisions. Compare the early, middle and maximum board sizes.
+3. Generate or source original art with provenance. Save masters separately from runtime derivatives. Compare icons at launcher size, tile faces at maximum density, and screens in both locales. Verify transparent alpha and embedded references after a clean import. Keep audio and animated feedback tied to the committed impact, clear or transition.
+4. Test the smallest relevant rule suite, then exercise the normal player path in a disposable project and save profile. Capture representative portrait sizes and test pause, interruption and restores when affected. Use an emulator or handset for platform evidence and keep claims specific to that environment.
+5. For private Android delivery, build from a clean allowlist, increment both versions and retain the app ID and signer. Check the archive, manifest and installed behavior. Upload the verified APK as a new file, confirm owner-only access and compare its size or available checksum. Record the released link and checks in [progress](PROJECT_PROGRESS.md) and update the open request statuses.
+6. For explicit Google Play release or ads work, follow the [Play and AdMob runbook](GOOGLE_PLAY_AND_ADMOB.md). Confirm the signing migration before onboarding and verify test traffic before requesting ads.
+
 ## First playable build order
 
 The main game is on-board pair sliding. The tray remains a separate comparison fixture. Choose thresholds and tile sizes after a phone review.
@@ -33,7 +42,7 @@ The main game is on-board pair sliding. The tray remains a separate comparison f
 ### On-board slide
 
 1. Open [Main.tscn](../game/Main.tscn) in the 2D editor and run the [endless campaign](../game/stages.gd). Follow the [four-direction input contract](PAIR_SLIDE_GAMEPLAY.md) and [Godot pair slide workflow](GODOT_PAIR_SLIDE_WORKFLOW.md).
-2. Replay the [group drag cases](GROUP_DRAG_CASES.md) when changing rules, board geometry or input. Verify pause and app resume on Android. Playtest the 10 × 12 opening and measure finger targeting on the 16 × 22 grid.
+2. Replay the [group drag cases](GROUP_DRAG_CASES.md) when changing rules, board geometry or input. Verify pause and app resume on Android. Playtest the 10 × 12 opening and measure finger targeting on the 14 × 18 maximum grid.
 3. Continue the [offline menus and retries](PLAYER_FLOW_AND_RETRIES.md) work and review [generated artwork](PANTRY_IMAGE_ASSETS.md) at gameplay scale. Test the reserved AdMob adapter on a device once offline play is approved. Prototype the [Sheets and Apps Script ladder](LEADERBOARD_SHEETS.md) independently using a test workbook and test accounts when online work begins.
 
 ### Tray comparison
