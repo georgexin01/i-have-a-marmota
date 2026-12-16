@@ -33,7 +33,7 @@ The current modal disables board input, cancels capture and pauses the clear twe
 
 ## Training ground
 
-The first play action opens training when the local save has no gameplay history. Confirming **Reset All Stages** starts Training 1 immediately. Existing campaign players bypass training. [Lesson data](../game/tutorial.gd) contains three authored boards and their legal moves.
+New guests start training once and resume unfinished lessons. Registered and recovered players skip training even with zero clears. **Reset All Stages** keeps training complete in both save copies and opens Stage 1 after sync or Continue offline. [Lesson data](../game/tutorial.gd) contains three authored boards and their legal moves.
 
 | Board | Practice |
 |---|---|
@@ -48,7 +48,7 @@ The intro explains the gestures in a popup. The instruction card and animated ar
 Hint, Undo and Shuffle each offer one rewarded refill per stage attempt once that tool reaches zero. A successful ad adds one use of the selected tool. At zero with a reward still available, the gray button remains tappable. Once the reward is used up, the gray button is disabled and has no alert. Restart, replay and next stage reset eligibility. Resuming the same attempt preserves the used flags and any unspent bonus. Bonus charges expire when the attempt ends.
 
 1. Offer the ad only after a dedicated confirmation with the named tool and exact amount. Follow the [test traffic gate](GOOGLE_PLAY_AND_ADMOB.md#priority-zero--testing-without-live-traffic). Google's rewarded format can serve video or other eligible creatives.
-2. While fullscreen content is open, pause the board and music and block underlying game controls. Keep the SDK's ad dismissal and OS navigation available. Cancel during loading, early close, and no-fill restore game controls without credit. Missing ad providers, load failures and show failures display a brief, non-blocking “No ads available…” toast and preserve eligibility.
+2. While fullscreen content is open, pause the board and music and block underlying game controls. Keep SDK dismissal and OS navigation available. Cancel or early close preserves eligibility. A missing provider, no-fill, load failure or show failure grants one local courtesy use and shows “No ads available…” with the tool and +1. This consumes the same per-tool opportunity as an earned reward. Continue retains it and Replay resets it.
 3. Bind each ad to a tool and unique show ticket. The earned callback sets both the used flag and the extra charge in one local save. A stale or duplicate callback cannot grant a charge. Consume the extra charge before an ordinary charge.
 4. Keep assisted runs out of the main ranked ladder. If competitive rewards are ever introduced, require a trusted server with Google's signature verification and duplicate transaction handling before granting them. Client ad events alone are suitable only for the local retry design.
 5. Configure and verify privacy and consent before making live requests. Exercise grant, denial, close, no-fill, duplicate, airplane mode, background and resume on a device. Use test IDs until the live configuration is reviewed.

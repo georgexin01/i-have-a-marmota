@@ -1,5 +1,15 @@
 # Google Play release and rewarded ads
 
+## 2026-12-14 — AdMob registration for com.sinproject.ihaveamarmota
+
+Use the original Android record ending 85952 with Rewarded unit `Marmota - Restore Tool +1` (one Tool use). Leave duplicate ending 49368 unchanged. Both store URL and package returned no match in AdMob. Retry only when publicly listed, verify developer website and seller file, then review readiness, consent, Play declarations and traffic controls before any live build. Closed builds remain sample-only.
+
+The standalone policy Worker is built by `tools/privacy-site/build.mjs`. Run `node tools/privacy-site/verify.mjs` locally and verify public HTTPS separately. The environment-variable instructions below apply to the separate account-deletion Worker only.
+
+## 1.38 (42) closed testing — 2026-12-13
+
+Only in the disposable Android export snapshot, after recovery, Play updates and DEX preparation, call `tools/prepare_admob_demo.py` function `prepare_closed(snapshot)` with a pathlib.Path. Never distribute the offline campaign fixture. Run `python tools/verify_admob_apk.py closed-test <universal.apk> <aapt2.exe>` on the signed bundle derivative. Verify the account endpoint, update bridge, UMP and Google sample IDs. Check Play ads and Data safety declarations before upload. This build cannot monetize. Keep live IDs out of tester builds.
+
 Research and signed-in console status checked 2026-12-04. Use this runbook for Google Play and AdMob. Private APK delivery follows the [Godot runbook](GODOT_RUNBOOK.md#private-android-publish). The [player flow](PLAYER_FLOW_AND_RETRIES.md#reserve-an-admob-rewarded-retry) owns the reward rules. The portable workflow is `.codex/workflows/android-rewarded-ads/WORKFLOW.md`.
 
 ## Account readiness
@@ -39,7 +49,8 @@ For an appeal status check, use the Google Ads account banner or a decision emai
 ## Play update prompt
 
 - Play AABs from `1.21 (25)` onward must include `MarmotaPlayUpdates`. After preparing Android recovery and release R8 in a disposable snapshot, run `python tools/prepare_android_play_updates.py <snapshot>` before AAB export. Verify the bridge's manifest registration, the existing upload signer and the package `com.sinproject.ihaveamarmota`.
-- On launch, Play Core checks availability for the active Play account. A timely positive result can offer **Update now** on Home. The button opens the app's Play Store page, and **Later** resumes play. Check the Godot behavior with `tools/verify_play_update_prompt.gd` in an isolated profile.
+- On launch, Play Core checks availability for the active Play account. A positive result opens a required-update overlay with only **Update now**. Android Back, Escape and backdrop clicks cannot dismiss it. Opening the store leaves the overlay visible. Without a positive result, play proceeds.
+- **Update now** opens the [Marmota package listing](https://play.google.com/store/apps/details?id=com.sinproject.ihaveamarmota) in the Play Store app, with the HTTPS listing as fallback. Closed and open testers use the same listing. Play selects the available release for the account and device. Check the overlay with `tools/verify_play_update_prompt.gd` in an isolated profile. [Play testing tracks](https://support.google.com/googleplay/android-developer/answer/9845334)
 - Live delivery needs the enabled version installed from Play and a higher version code available to the same tester. Test with a higher AAB on the internal track or follow Google's separately documented Internal App Sharing test. The [current internal opt-in link](https://play.google.com/apps/internaltest/4701413638230889664) is the manual route for older builds. [Play update testing](https://developer.android.com/guide/playcore/in-app-updates/test)
 
 ## Google Play first release

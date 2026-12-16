@@ -1,15 +1,423 @@
 # Project progress
 
+## 2026-12-16 — Campaign victory animation
+
+All campaign clears use game/main.gd, victory_stars.gd and victory_reward.gd. The three stars celebrate completion. Only compare the same player's pre-clear rank with a fresh confirmed your_rank. Commit inventory before animation, then reveal the badge on arrival or dismissal. Godot 4.7.2 isolated tools/leaderboard/verify_win_motion.gd passed 11 checks. Stage 25 screenshot uses simulated rank data. No live account writes, device FPS measurement or Android rebuild.
+
+## 2026-12-16 — Offline rank snapshots
+
+Store verified account-scoped rank snapshots in the encrypted identity store. Read the local campaign first, replay eligible clears in order with existing throttling and refresh ranks on verification and after synchronization. Victory shows previous rank until confirmed. Apps Script validates cached row hints and falls back to search. No schema change.
+
+Isolated Godot 4.7.2 tools/leaderboard checks passed: verify_offline_campaign (28), verify_rank_cache (10), verify_rank_card (18), verify_account_sign_out and verify_account_deletion. Node verify_row_cache.mjs passed. Local only. No deployment, device or production latency measurement.
+
+## 2026-12-16 — Post-1.42 source changes
+
+Hint and Shuffle only. Convert legacy slots 0 and 2 and their ad masks. A campaign victory grants one randomly selected charge. A labeled Ad +1 tap requests the sample ad directly. Preserve one claim per tool per attempt and the no-fill fallback. Update dialog follows the regular popup with dark text. Seasonal startup and home share matching music with 95% holiday artwork during configured dates.
+
+Godot 4.7.2 isolated CAMPAIGN_TOOL_ADS_OK, FRESH_OPENING_SAVE_OK, TOOL_GLOW_OK (21), update prompt and HOME_MUSIC_OK passed. No device playback, rebuild or upload.
+
+## 2026-12-16 — 1.42 (46) Closed Testing
+
+Signed APK and AAB saved in builds/android. Bundletool validation, previous signer match, APK v2/v3, alignment, 707 asset CRCs and both sample ad IDs passed. No upload.
+
+Godot 4.7.2 isolated checks passed: CAMPAIGN_TOOL_ADS_OK and TOOL_GLOW_OK (30 checks). On Next after each tenth victory, show a ready sample interstitial or continue without blocking. Android playback and live account readiness remain unverified.
+
+## 2026-12-16 — Stage breaks and tool eligibility
+
+Source after 1.41. Preload a Google sample interstitial during every tenth campaign victory. Only Next Stage shows a ready ad. Skip missing inventory and release on close or failure. Reward eligibility pulses orange at zero. Godot verify_campaign_tool_ads.gd passed mocked events and 1–200 cadence, verify_tool_reward_glow.gd passed 24 checks. Java compilation and sample allowlist passed. No new APK or device playback.
+
+## 2026-12-16 — Local Closed 1.41 (45)
+
+Godot 4.7.2 headless, isolated Main scene entry, starting seed 49127, stages 60/70/75/80/90 and 100–200. Revision 55 uses structural screening before greedy simulation from 75. 106/106 playable within 3000 ms with complete routes, worst 2925 ms (167). Revision 54 had 48 over budget. Runs overlapped other tasks and 45 final seeds differed. See builds/android/Godot-1.41-106-stages.csv. Isolated verify_fresh_opening_save.gd -- 54 75 passed. No handset results.
+
+Local APK and Closed AAB in builds/android passed Bundletool validation, signer continuity, v2/v3, alignment, closed-test APK scan and parity for 705 game assets. Image budget reported 11 oversized sources including game/art/marmota-world.png. No upload.
+
+## 2026-12-16 — Extended tail audit
+
+Seed 49127, tools/check_mixed_routes.gd, stages 1–200: 200 full replays, then retested 22, 25, 128, 142 and 172 after tightening retries. Combined straight clears 5021 to 413. Stage 128 retains 11. Isolated desktop verify_fresh_opening_save.gd -- 53 passed 60/70/75/80/90. Desktop entry precheck stage 80 took 3528 ms (seed 8938377617958207586). No physical Android device detected. Hold 1.41 pending timing and save validation.
+
+## 2026-12-16 — Mixed campaign routes, revision 54
+
+Godot 4.7.2 headless, tools/check_mixed_routes.gd -- 49127 1 120. All 120 full boards cleared on a verified route. Rechecked the five boards above 18 straight tail clears after adding bounded retries (75, 95, 98, 109, 113). Pooled straight clears after the first third fell from 2584 to 259. Fixed stage 70 opening with 128 tail seeds yielded 106 distinct last-third command sequences before stripe retries. Isolated tools/verify_fresh_opening_save.gd -- 53 70 passed old progress, replay and out-of-order hints. No device timing or human win-rate evidence.
+
+## 2026-12-14 — Local Closed 1.40 (44)
+
+builds/android/IHaveAMarmota-1.40-44.apk and IHaveAMarmota-1.40-Closed-44.aab passed signature continuity, alignment, Bundletool, closed-test verifier, sample-only scans and 705 matching assets. No changed compiled game scripts vs 1.39. CAMPAIGN_TOOL_ADS_OK passed. No upload. No physical device detected.
+
+## 2026-12-14 — 1.39 isolated Android retest
+
+Fresh API 35 install of unchanged 43 reached home and UMP permitted. Previous early OnDestroy triggered Godot self-termination before ads. OS trigger unconfirmed, no reproduction. Isolated re-signed copy replaced only startup scene routing to start stage 1 without Sheets, with zero charges. Sparse pack warned about deliberately absent Startup.tscn.remap in probe only. Native sample ready/shown/earned/closed 3/3, amounts 1, masks 1/3/7, repeat blocked after spend, stage 2 mask/bonus 0. CAMPAIGN_TOOL_ADS_OK passed. No physical device or Play release.
+
+## 2026-12-14 — Cloudflare public verification
+
+Deployed the standalone policy Worker. Public GET /policy and /app-ads.txt returned 200 with matching HTML and seller line. Google-adstxt user-agent check returned 200. AdMob still found no store match. Closed builds remain sample-only.
+
+## 2026-12-14 — AdMob setup
+
+AdMob confirmed one active rewarded unit on the original listing and no current Policy Center issues. Store link unavailable. 1.39 closed-test APK verification passed. Standalone site tests passed locally. See [AdMob runbook](GOOGLE_PLAY_AND_ADMOB.md).
+
+## 2026-12-13 — Closed 1.39 (43)
+
+Signed builds/android/IHaveAMarmota-1.39-43.apk and IHaveAMarmota-1.39-Closed-43.aab matched 1.38 signers. Bundletool, alignment, sample-only ID scans, closed-test verifier and 705 matching game assets passed. Updated stage_courier.gdc confirmed. Godot courier and mock campaign ads tests passed. No new device playback test or Play upload.
+
+## 2026-12-13 — Courier grace after 1.38 export
+
+Godot 4.7.2 isolated tools/verify_courier_pair.gd passed distribution, delays, 12 plans and live single-pair delivery. Source only, existing binaries unchanged.
+
+## 2026-12-13 — Closed 1.38 (42)
+
+API 35 isolated campaign probe showed Google's Test Ad, emitted ready → shown → earned → closed and logged PROBE_AFTER_CLOSE 1 1. Hint changed from 0 to 1. This probe uses a separate package and does not verify Play delivery.
+
+Signed APK and AAB match 1.37 signers. Bundletool validation, closed-test APK checks, 680 matching game assets and API 35 upgrade/start passed. UMP returned permitted on the emulator. See [export sequence](GOOGLE_PLAY_AND_ADMOB.md#138-42-closed-testing--2026-12-13). No Play upload.
+
+## 2026-12-13 · Android 1.37 Closed testing candidate
+
+[Signed APK](../builds/android/IHaveAMarmota-1.37-41.apk) and [Closed AAB](../builds/android/IHaveAMarmota-1.37-Closed-41.aab) use code 41, com.sinproject.ihaveamarmota, min 24 / target 36. Godot 4.7.2 export includes revision 53 and courier pacing. Bundletool validation, AAB signature, APK v2/v3, alignment, both 1.36 signer comparisons and 679 matching game/imported files passed. Play updates, recovery and R8 mapping present. AdMob disabled. Android 15 read-only emulator retained install time over 1.36 and displayed offline home. No handset test or upload.
+
+## 2026-12-13 · Revision 53
+
+Godot 4.7.2 verify_filled_stages.gd vs -- 52, 29 stages × seeds 49127/49128. Reflected pairs 1300 to 539, mean greedy remaining 31.18% to 30.62%. All 58 replayed to empty. Stage 1000 seed 49127 fell 13.03 percentage points. Isolated verify_fresh_opening_save.gd -- 52 1 passed. Standalone desktop generation at 75/80/90 took 1.45–2.33s. Android unmeasured.
+
+## 2026-12-13 · Revision 52
+
+Godot verify_filled_stages.gd default vs -- 51, seeds 49127/49128, 29 stages. All 58 boards cleared by replay. Greedy remaining mean 44.04% to 31.18% (17 lower, 40 equal, 1 higher). Independent openings, not a sequential playthrough. Isolated verify_fresh_opening_save.gd -- 51 1 passed after clearing stale variant history on fallback.
+
+## 2026-12-13 · Courier pacing
+
+Godot 4.7.2 isolated tools/verify_courier_pair.gd passed timing, probability checks at 0/360/600/900 seconds, 12 delivery plans and live cancellation, insertion and restore. Android not tested.
+
+## 2026-12-12 · Revision 51
+
+Godot 4.7.2 verify_filled_stages.gd (default vs -- 50), 29 stages × seeds 49127 and 49128. All 58 new openings replayed to empty with 3/4/5 disjoint taps (39/9/10 boards). Mean remaining fraction across four greedy runs fell from 61.93% to 44.04%, with 16 increases. Isolated verify_fresh_opening_save.gd -- 50 80 passed. No device or player difficulty measurement.
+
+## 2026-12-12 · First-time training
+
+Godot 4.7.2 isolated tools/leaderboard/verify_offline_campaign.gd passed 23 checks including first-lesson restart, guest lesson persistence, registered zero-clear profile and offline reset into Stage 1. Live account sync and Android untested.
+
+## 2026-12-12 · More Stage
+
+Replaced numeric lookup with 5×4 pages and a 50-unit rounded watercolor panel. Godot desktop EN and zh_CN verified arrow navigation, locked and unlocked taps, page selection at 21 and 10000. See builds/browser-en.png and builds/browser-zh_CN.png.
+
+## 2026-12-12 · Full campaign openings
+
+Godot 4.7.2 tools/verify_filled_stages.gd passed 29 stages × seeds 49127 and 49128 including 10000 and 10001. Each board was full, even by symbol, had exactly one adjacent pair and replayed to zero. Isolated verify_fresh_opening_save.gd -- 49 90 passed. Rendered builds/full1.png and builds/full90.png at 432×769. Pressure targets remain approximate. Not a complete sweep or Android test.
+
+## 2026-12-12 · Ambient Home and stage browser
+
+Godot desktop 432×769 checked changing frames, ignored input on all 20 wallpapers and stopped processing when hidden. See builds/marmota-ambient.mp4. EN and zh_CN browser tests covered paging, locked and unlocked taps and stage 10000 lookup. See builds/browser-zh_CN.png. Android keyboard and touch untested.
+
+## 2026-12-12 · Six-stage planet
+
+StagePicker.tscn uses the AI-generated game/art/marmota-world.png without baked numbers. Godot desktop tested stage pages 1, 6, 7, 12, 13, 10000 and 10001 and animated arrivals from 1, 6 and 10000. Preview builds/marmota-map-stage7.png. Android and live rank sync untested.
+
+## 2026-12-12 · Marmota Sleigh
+
+tools/render_marmota_sleigh.py renders the 104 BPM arrangement for game/audio/marmot-morning.ogg. Godot 4.7.2 headless with audio enabled explicitly verified 147.69 s looping, Startup → Main player continuity and stage crossfade. Device listening pending. builds/marmota-world.png is concept art only.
+
+## 2026-12-12 · Revision 49 pacing
+
+Headless Godot paired checks for revisions 48 and 49 verified full routes on 363 boards per revision. Stages 1–8 used seeds 49127–49134, 9–300 and seven later probes used 49127. Equal-stage means for 1–300 in builds/marmota-rev48-49.csv dropped from 76.07% to 50.49% greedy leftovers. Stuck runs fell from 98.54% to 93.64%. These are solver proxies. Isolated verify_fresh_opening_save.gd -- 48 10 passed. No Android release.
+
+## Courtesy tool refill
+
+Godot 4.7.2 isolated headless tools/admob_demo/verify_campaign_tool_ads.gd passed CAMPAIGN_TOOL_ADS_OK for missing provider, deadlock Shuffle, load/show failure, cancellation, duplicate events, earned credit, Continue and Replay. Android API 35 read-only emulator ran the same checks through a Node wrapper in com.sinproject.ihaveamarmota.refillqa with online sync disabled. Logcat reported REFILL_ANDROID 53 checks, failed 0 and CAMPAIGN_TOOL_ADS_OK. Simulated provider only. Physical phone and live ad delivery unverified.
+
+## Pause actions
+
+Pause, recovery and loss use the borderless watercolor background in game/art/misty-hills-dialog.res, title sprigs where space permits and softly raised controls. Godot 4.7.2 desktop rendered EN and zh_CN at 432 × 769 with 3, 4 and 2 controls respectively using staged recovery states. Resume, restart confirmation and Home passed. Android and ad playback were not exercised.
+
+Godot 4.7.2 desktop Stage 1 verified the three circular controls in English and Simplified Chinese, Resume dismissal, Restart confirmation and Home navigation. Screenshots in builds/pause-en.png and builds/pause-zh_CN.png. Android touch verification pending.
+
+## Revision 48
+
+Godot 4.7.2 checked planned pair counts through Stage 10001 and replayed 307 new boards (seed 49127, Stages 1–301, 999–1001 and 9999–10001). All 32 sampled recovery boards regenerated identically and offered 4–12 visible pairs. Isolated verify_fresh_opening_save.gd -- 47 10 passed. Pair counts describe the retained solution workload, not measured player success.
+
+## Revision 47
+
+Godot 4.7.2 headless, seeds 49127–49134, four Solver.dead_end_tiles scans per opening. Mean remaining percentages for Stages 1–8 were 39.01, 46.28, 55.78, 70.17, 73.13, 74.82, 74.90, 75.00. Previous Stage 1 averaged 79.74. Replayed Stage 1–300, 301, 1000 and 10000 at seed 49127 and matched regenerated rows. Retested affected Stages 5–8 after varying repeated full-board candidates. Isolated verify_fresh_opening_save.gd -- 45 1 passed. Android timing and human outcomes remain unmeasured.
+
+## Android 1.36 Closed testing candidate · 2026-12-11
+
+- [Signed APK](../builds/android/IHaveAMarmota-1.36-40.apk) and [signed Closed testing AAB](../builds/android/IHaveAMarmota-1.36-Closed-40.aab) use version `1.36`, code `40`, package `com.sinproject.ihaveamarmota`, min SDK 24 and target SDK 36. APK v2/v3 signatures, alignment, Bundletool, APK signing continuity with 1.35 and AAB upload signing continuity with 1.34 passed.
+- Both distributions contain 579 identical game files, including all 83 revision 46 catalogs. The courier, board, Shuffle and Main scripts match the verified 1.35 honey-jar fix. The AAB retains the Play update bridge, recovery rules and R8 mapping. Ads are disabled. Play Console upload remains with the owner.
+- The signed 1.36 APK installed in place over 1.35 on the Android 15 emulator. The original installation timestamp was retained and the updated Android activity launched successfully. Physical handset verification remains open.
+
+## Courier delivery after off-route moves · 2026-12-11
+
+- [Screenshot regression](../tools/verify_courier_screenshot.gd) reconstructs a 96-tile Stage 1 board and the honey-jar offer. The previous planner returned no placement when its bounded search could not prove a full clear from the current board. The countdown ended with 96 tiles.
+- [Courier placement](../game/courier_delivery.gd) retains full clear proofs when available. Its fallback stores and validates a matching move that removes only the two added tiles and restores the exact prior board. The fallback ranks direct matches and nearby duplicates, and preserves the pre-delivery Hint routes. Three screenshot seeds reached 98 tiles with zero direct taps for the new pair. The live Godot countdown check confirmed both green highlights.
+- The isolated Android 15 screenshot check confirmed 96→98 tiles and two green highlights after the burst. Version `1.35` (39) [signed APK](../builds/android/IHaveAMarmota-1.35-39.apk) has matching game scripts and the same direct-install certificate as 1.34. It passed the in-place emulator update and launch. [Android regression log](../builds/android/courier-qa/android15-screenshot.log)
+
+## Android 1.34 Closed testing candidate · 2026-12-11
+
+- The [signed APK](../builds/android/IHaveAMarmota-1.34-38.apk) and [signed Closed testing AAB](../builds/android/IHaveAMarmota-1.34-Closed-38.aab) use version `1.34`, code `38`, package `com.sinproject.ihaveamarmota` and target SDK 36. The AAB was exported from the archived 1.34 snapshot. Both packages have 579 identical game files, including all 83 revision 46 catalogs and the final 15 stages. Bundletool, 16 KB alignment, release signatures and continuity with the 1.33 signers passed local checks.
+- The [Android 15 upgrade test](../builds/android/courier-qa/android15-1.34-closed-upgrade.log) played to Training 2 on the signed 1.33 APK, installed the signed 1.34 APK in place, and verified the original installation time and byte-identical progress, initialization and preference files. Continue reopened the same Training 2 board and normal play advanced to Training 3. The owner will upload the AAB to Closed testing.
+
+## Android 1.34 courier fix · 2026-12-11
+
+- [Signed APK](../builds/android/IHaveAMarmota-1.34-38.apk), version `1.34`, code `38`, package `com.sinproject.ihaveamarmota`. The APK matches 1.33's direct-install signer, passed v2/v3 and ZIP alignment, retains the recovery allowlist and Play update bridge, and installs and launches in place over 1.33 on the isolated Android 15 emulator. No Play release was submitted.
+- In the isolated Android QA package, the actual campaign Shuffle button retained both delivered tiles without restoring the expired green glow. Reload restored the exact shuffled board and Hint route. The release APK contains identical bytecode for the five scripts used by this check. [Android gate](../builds/android/courier-qa/android15-release-gate.log)
+
+## Single-pair courier delivery · 2026-12-11
+
+- [Courier](../game/stage_courier.gd) shows two copies of the same symbol and [placement](../game/courier_delivery.gd) inserts those two tiles after the countdown and burst. Two empty slots are sufficient when a clear route can be verified. Placement ranks fewer direct tap matches first, then fewer drag shortcuts and nearby duplicates. A clear during the countdown cancels the delivery.
+- [Godot verification](../tools/verify_courier_pair.gd) passed 12 seeded placement cases across Stages 1, 70, 80 and 90, the two-slot fallback, countdown and cancellation, expiry of both green highlights, shuffle without renewed glow, and exact save reload.
+- The isolated Android 15 package `com.sinproject.ihaveamarmota.courierqa` passed Stage 1 insertion, cancellation, two matching tiles, highlight expiration, Shuffle and save reload. [Android log](../builds/android/courier-qa/android15-single-pair.log)
+- Compared compiled scripts in the signed 1.33 APK and the corrected test APK. The courier scripts differ; the shuffled-board generator is byte-identical. The current planner samples each candidate at most once when up to 12 slots are empty, and the Godot check now drives the actual Shuffle button after green glow expiry, checks both tiles survive the shuffle and restores the shuffled board from disk. On current campaign openings, 30 paired shuffle cases retained clear routes, and the comparison counted 37→31 adjacent matches, 43→31 visible matches and 382→343 same-symbol pairs at distance two. [Comparison log](../builds/android/courier-qa/shuffle-current.log)
+
+## Two-pair courier delivery · 2026-12-11
+
+- The interim four-tile build passed desktop and Android 15 tests before the user specified a single matching pair. Its saved deliveries remain readable under the [current behavior](#single-pair-courier-delivery--2026-12-11). [Interim Android log](../builds/android/courier-qa/android15-result.log)
+
+## Final inherited stage coverage · 2026-12-11
+
+- The [updated 300-stage report](../builds/android/stage-timing-qa/revision46-followup/stage-opening-coverage-1-300.csv) adds all 15 remaining targets to revision 46. The original 68 packaged catalogs are byte-identical. The new catalogs contain 26 Stage 1-derived designs and retain prior designs where needed to preserve verified route counts.
+- [Paired same-seed comparisons](../builds/android/stage-timing-qa/revision46-followup/same-seed-derived-difficulty.csv) select the original opening used to screen each new design. Across the 15 stages, 24–36 moves differ in the first third of the replay. The [independent audit](../builds/android/stage-timing-qa/revision46-followup/independent-inherited.csv) cleared 59 recipes twice for the 15 stages and 313 recipes twice across all 83 targets. Stages 37, 70, 76 and 88 also passed revision 45 Continue and revision 46 Replay checks.
+- The [Android 15 emulator run](../builds/android/stage-timing-qa/revision46-followup/android-revision46-followup-entries.log) logged 2,141–2,531 ms from the stage-picker button to a playable board on the updated 15 stages. All 111 revision 46 samples across the 83 targets were within three seconds. Physical handset timing remains open.
+
+## Stage 1 inheritance on larger boards · 2026-12-11
+
+- [Revision 46 catalogs](../game/openings_46/) reuse legal Stage 1 moves on the larger grid, then rebuild the rest of the route offline. The generator checks the first six inherited moves against the Stage 1 catalog before packing. It screens legal opening count, greedy stalls, direct-match streak, push depth and first-third route differences. Runtime picks a verified recipe by seed.
+- [Stage-by-stage coverage](../builds/android/stage-timing-qa/revision46/stage-opening-coverage-1-300.csv) records the prior and current route counts, the paired difficulty measurements, independent clear-route replays, Android timing and any stages still using their previous generator. Each catalog's previous designs can be retained when replacing them would reduce its measured route variety.
+- Revision 46 installs 68 inherited catalogs for the 83 target stages. The remaining 15 retain revision 45 because the screened candidates did not pass the combined route-variety and pressure checks. The [paired comparison](../builds/android/stage-timing-qa/revision46/same-seed-derived-difficulty.csv) uses the same seed for both revisions on each stage and selects a Stage 1-derived design on revision 46.
+- The independent audit cleared all 254 recipes twice across the 68 catalogs for 508 replays. The catalogs contain 156 Stage 1-derived recipes. After removing reflections, face renaming and reordered moves, each updated stage has 2–8 verified routes, with 56 stages gaining options and none losing options against the two-pass revision 45 baseline audit. The paired comparisons changed 20–36 moves in the first third of the solution.
+- Android 15 x86_64 SwiftShader tests measure from the actual stage-picker button signal until the board accepts input. All 114 samples at the relevant revision across the 83 target stages finished in 1,869–2,923 ms. The 96 revision 46 samples finished in 1,869–2,708 ms. Physical handset measurements remain open. Desktop save checks restored revision 45 and entered revision 46 on Replay for Stages 13, 43 and 300.
+
+## Expanded openings and entry budget · 2026-12-11
+
+- Revision 45 adds [expanded catalogs](../game/openings_45/) for Stage 1 and 78 of the 161 previously uncovered stages. Stage 1 keeps its first 15 designs and reaches 111 distinct first-third routes with 51 opening positions. Its nearest two designs differ in 15 of the first 20 moves after excluding reflections, face renaming and reordering. Godot cleared all 502 catalog entries under two independent seeds for 1,004 replays. The [coverage report](../builds/android/stage-timing-qa/revision45/stage-opening-coverage-1-300.csv) records the measured counts and the remaining 83 stages.
+- The [offline generator](../tools/rebuild_campaign_openings.py) can transplant a Stage 1 prefix into a larger grid and build and screen its remainder. All five Stage 10 designs retain 20 translated moves from Stage 1 after adding one row. One Stage 28 design does the same after adding one column and two rows. The audit replays the translated route on the actual destination grid.
+- The [same-seed comparison](../builds/android/stage-timing-qa/revision45/same-seed-difficulty-all.csv) tested all 162 changed stages at seed 49127. Stage 1 changed all first 20 moves. Its four greedy policies still stalled, with 80.42% to 78.75% tiles remaining and squared carry depth of 578 to 577. The 83 [cached fallback routes](../game/opening_fallbacks/) preserved the four measured difficulty metrics at that seed.
+- Stages 1–300 now load a screened catalog, an existing recipe or an offline fallback. The [worker verifier](../tools/verify_opening_route_diversity.gd) cleared all 300 stages at seeds 7829167 and 17498251. The highest worker times were 417 ms and 32 ms. The [entry test](../builds/android/stage-timing-qa/revision45/entry-budget-final.csv) recorded 33 desktop samples on 11 representative stages at 1,779–2,281 ms from selection to playable. Android resource export included all 301 route files. Android handset timing remains unmeasured.
+- The [save verifier](../tools/verify_fresh_opening_save.gd) restored played revisions 43 and 44, entered revision 45 on Replay, reopened the revision 45 board and skipped its previous opening pair when restarting with the same seed.
+
+## Rebuilt campaign openings · 2026-12-11
+
+- Revision 44 adds [stage-specific catalogs](../game/openings/) with 482 entries on 139 stages that passed the offline screen. Stages without a larger passing catalog keep their revision 43 generation. The [generator](../tools/rebuild_campaign_openings.py) creates geometric routes before assigning face groups. The [Godot screen](../tools/screen_campaign_openings.gd) compares direct-match streaks, carry depth and four greedy policies against each stage's revision 43 reference. The game loads one stage catalog and replays only the selected proof when opening the board.
+- Stage 1 keeps 40 faces and offers 15 substantially different first-third routes and 13 distinct opening positions. The nearest two differ in 16 of 20 early moves after allowing reflections and reordered moves. All four greedy policies stalled on each candidate. The remaining-tile rate was 75.83–85.42% compared with 80.83% in revision 43. The direct-match streak ranged from 1 to 6 turns compared with 5. The squared carry-depth score was 508–662 compared with 534. The layouts expose more alternative branches. The simulator does not measure human difficulty or establish the requested +400% or +40% targets.
+- The [save verifier](../tools/verify_fresh_opening_save.gd) replayed a saved revision 43 move, resumed a revision 44 board after recreating Main and proved that restarting skips the previous opening even when given the same seed. Godot completed 964 player-visible clears across the 482 catalog entries and independently replayed one revision 43 reference from each of the 300 stages. The [coverage CSV](../builds/android/stage-timing-qa/revision44/stage-opening-coverage-1-300.csv) distinguishes configured revision 43 options from measured revision 44 route counts. An isolated Android resource export contained all 139 catalogs. No signed APK or AAB was built for this change.
+
+## Required Play update overlay · 2026-12-11
+
+- [Play update prompt](../game/play_update_prompt.gd) blocks play on a positive Play Core result and offers only **Update now**. The Play Store app and web fallback use the same package listing for Closed and Open testing. Returning from the store leaves the overlay visible until the app process is replaced or restarted. A launch without a positive result proceeds normally.
+- [Godot verification](../tools/verify_play_update_prompt.gd) passed 19 isolated checks covering a late result during play, Back, Escape, backdrop, blocked clicks on the underlying Play button, competing dialogs and both store routes. Play delivery remains unverified until a newer build is available to an eligible account on a device.
+
+## Android 1.33 Closed testing candidate · 2026-12-11
+
+- Version `1.33`, code `37`, package `com.sinproject.ihaveamarmota`. The [signed APK](../builds/android/IHaveAMarmota-1.33-37.apk) is 73,446,901 bytes. The [signed Closed testing AAB](../builds/android/IHaveAMarmota-1.33-Closed-37.aab) is 70,760,365 bytes. Both signing certificates match their 1.32 counterparts.
+- Bundletool validated the AAB. The APK and AAB contain 309 identical game assets, including revision 43 opening variants and the latest Shuffle rules. APK v2/v3 signatures, 16 KB alignment, target SDK 36, the Play update bridge, recovery backup rules, R8 mapping and disabled ads passed verification. All 79 images passed the size budget.
+- An offline Android 15 emulator advanced from Training 2 to Training 3 in 1.32. An in-place installation of 1.33 preserved the original install time and all three save-file checksums. Continue Training reopened the same six-tile Training 3 board in 1.33. Play Console upload remains with the user.
+
+## Distinct routes in the first third · 2026-12-11
+
+- The revision 42 baseline at seed 49127 had 15 first-third routes across Stages 1–300 after removing mirrors. Stages 75–300 shared one opening location and one first-three-move sequence. The two-seed [baseline audit](../tools/verify_opening_route_diversity.gd) replayed 600 complete boards.
+- Revision 43 adds [190 stage-specific opening options on 125 stages](../game/campaign_opening_variants.gd). Every added option relocates the first pair and changes at least 96.88% of the sampled first-third moves after mirror alignment. The [selector](../tools/select_opening_route_variants.gd) bounds the average greedy remaining-tile difference to five percentage points. It also checks consecutive direct matches, alternate pairs and push depth. Each option cleared under two seeds.
+- A desktop test restored a revision 42 Stage 10 save, restarted on a new design, reopened the encrypted revision 43 save and restarted again on a different design. The most varied audited stage has six designs including its original route. The remaining 175 stages keep their prior generators while more options are screened.
+
+## Campaign Shuffle spacing and courier highlight · 2026-12-11
+
+- [Campaign Shuffle](../game/puzzle_shuffle.gd) uses the current stage's guarded chain recipe and screens verified layouts by adjacent pairs, visible pairs, carry depth and near duplicates. The five targeted 39-pair cases retain their separate pressure screen. [Main](../game/main.gd) records the validated layout and route for new shuffles and retains the legacy replay branches.
+- Godot verified 30 paired shuffle samples at Stages 1, 70, 80, 90 and 112. Observed adjacent matches fell from 23 to 20, visible matches from 29 to 20, and same-symbol pairs at distance two from 374 to 317. Total squared carry depth increased from 7,715 to 8,436. All 30 new layouts replayed to completion. An isolated Main scene also restored the exact shuffled board, seed, charge and Hint routes after a reload. [Shuffle comparison](../builds/android/stage-timing-qa/revision42/device-retest/shuffle-comparison.log)
+- [Shuffle animation](../game/puzzle_board.gd) clears the courier's tile IDs and cancels the old highlight tween. Godot verified expiry before shuffle, interruption during a highlight and a fresh glow on a later delivery.
+
+## Current-stage-only loading and legacy resume · 2026-12-11
+
+- [Campaign loading](../game/main.gd) generates a fresh opening only when the player requests that stage. Clearing a stage stores the unlocked frontier without a completed board or predecessor difficulty profile. Startup may recover only the currently active uncached attempt; existing saves retain their own recorded seed, revision and generation parameters.
+- The exact legacy recovery path schedules independent greedy runs and candidate evaluations in parallel and keeps proposal comparison in the original order. Godot Windows matched all 12 original revision 41 opening specifications across Stages 70, 80 and 90. Generation fell from 3,433–4,134 to 1,671–1,992 ms, 3,123–4,419 to 1,110–2,059 ms, and 2,561–3,061 to 1,328–1,510 ms, respectively.
+- [Windows save and loading test](../tools/verify_stage_loading_cache.gd) passed Stages 1, 2, 3, 70, 80 and 90. Creating a new scene and selecting Continue restored the current attempt. Returning Home preserved the same Stage 90 board. Clearing saved the unlocked frontier and released the board. Selecting Stage 90 again generated a fresh seed on demand.
+- Android 15 x86_64 SwiftShader verified the same encrypted revision 41 fixtures after upgrading the isolated QA package from code 6 to 9. Continue-to-playable times were 1,806, 1,891 and 1,853 ms for Stages 70, 80 and 90. All preserved the original board, progress and route, and all were playable when the curtain ended. Fresh openings took 1,924, 1,927 and 1,899 ms. Separate cold-start-to-Continue times were 4,100, 3,243 and 3,251 ms. Physical handset timing is pending. [Android log](../builds/android/stage-timing-qa/revision42/legacy-recovery/android15-result.log)
+- [Startup](../game/startup.gd) reduced the fixed splash hold from 3,000 to 350 ms and still waits for the scene to load. The [Android verifier](../tools/verify_android_stage_timing.ps1) measures from an Android log marker before launching the process, then invokes the actual Continue signal. On Android 15 SwiftShader, code 10 restored each legacy fixture and then restored the current attempt after force-stop and after returning Home. First-upgrade cold launches took 19,317, 18,674 and 18,293 ms, while button-to-play took 1,927, 1,919 and 1,835 ms. This cold-launch definition includes process and renderer initialization. Physical handset timing remains pending. [Cold-launch log](../builds/android/stage-timing-qa/revision42/device-retest/emulator-cold-launch.log)
+
+## Harder Shuffle with 39 pairs · 2026-12-11
+
+- [Shuffle](../game/puzzle_shuffle.gd) screens layouts at exactly 39 pairs in Stages 112, 146, 148, 204 and 219. It preserves the original same-board shuffle's five-push pair count and squared push depth, then grades four greedy policies. The new receipt records the actual tile positions and verified route for fast Resume and Undo.
+- The [paired verifier](../tools/verify_midgame_shuffle_pressure.gd) used opening seed 5427 and shuffle seeds 0, 1 and 2. First-policy stalls increased from 3/15 in 1.32 to 15/15. Mean remaining tiles across the four policies rose from 2.48% to 8.89%, and mean five-push pairs from 5.93 to 7.80. All 30 independently sampled shuffles also replayed to empty. First-policy stalls in that set increased from 15 to 23.
+- The desktop Main scene restored a revision 39 legacy shuffle, used the new shuffle on both revision 39 and 42 attempts, rejected a repeated-tile receipt, and resumed the new results from encrypted saves. Undo became available after a move and stopped at the exact shuffled board. In concurrent Windows runs, initial Shuffle generation had a 3.84-second median and 8.44-second maximum. Android timing remains open.
+
+## Pre-screened Stages 70, 80 and 90 · 2026-12-11
+
+- Campaign revision 42 uses four [pre-screened opening templates](../game/campaign_pressure_overrides.gd) for each of Stages 70, 80 and 90. Each was captured from a revision 41 opening. The attempt seed chooses the template and assigns symbols. The renderer's four board orientations and the save's recorded revision remain in use.
+- Godot 4.7.2 verified all 12 templates against their source traces and measured equality for direct matches, longest direct runs, sampled alternatives, carry depth and four greedy-policy outcomes. Separate seeds for each template varied the symbol assignment. The isolated revision 41 Stage 90 save restored the original board, proof, played move, tool counts and orientation without an opening cache.
+- Windows headless generation took 3,433–4,134 → 7–9 ms at Stage 70, 3,123–4,419 → 6–10 ms at Stage 80 and 2,561–3,061 → 7–9 ms at Stage 90. On the real Main scene at 60 FPS the three boards were playable at curtain end after 1,787, 1,790 and 1,790 ms. Android handset timing is pending.
+- Windows Mobile/D3D12 at 432 × 769 and 60 FPS confirmed normal fresh entry with no preparation dialog remaining at curtain end. Stages 70, 80 and 90 were playable in 1,790, 1,786 and 1,789 ms. The revision 41 versus 42 difficulty verifier passed at seed 49127 for all three stages.
+- Android 15 x86_64 SwiftShader passed the isolated upgrade from fixture APK code 6 to timing APK code 7, using matching signatures and the `stageqa` package. New revision 42 openings for Stages 70, 80 and 90 were playable at curtain end in 1,889, 1,937 and 1,940 ms. Workers finished in 114, 117 and 139 ms. Revision 41 fixtures deliberately lacking an opening cache preserved original rows, moves, orientation, charges and proof, with first Continue in 6,659, 9,320 and 6,587 ms. A physical handset was unavailable. [Android log](../builds/android/stage-timing-qa/revision42/android15-result.log)
+
+## Shorter direct-match runs on five stages · 2026-12-11
+
+- Revision 41 updates the [screened openings](../game/campaign_pressure_overrides.gd) for Stages 112, 146, 148, 204 and 219. At seed 49127, all five decreased from 19 to 14 direct-match opportunities. The longest run dropped from 12 to 7 at Stage 112 and from 12 to 3 on the other four. All retain 15 pairs carried five or more times.
+- The [paired verifier](../tools/verify_pressure_progression.gd) measured Stage 112 at 87.50% mean tiles remaining in both revisions. The other four decreased by 1.14–2.05 percentage points while retaining four greedy dead ends each. Their sampled alternative pairs fell from 25 to 21.
+- Visible tap and drag replays at independent seed sources 61347023 and 92836107 cleared all five stages in both runs, 550 moves per run. Checks on Stages 1, 37, 128, 139 and 168 preserved the revision 40 metrics. The comparison CSV carries forward rows outside the five new stage checks.
+- Follow-up checks passed 20 additional openings and 165 shuffle layouts on the five stages. Four encrypted desktop fixtures from revisions 39, 40 and 41 restored tile positions, saved moves, tool charges, Hint routes and the Undo boundary after Shuffle.
+- Shuffle difficulty at 39 remaining pairs needs follow-up. A single greedy policy stalled on 3 of 15 sampled revision 39 shuffles and cleared all 15 revision 41 shuffles. Both sets retained a verified clear route. The signed 1.32 release contains revision 39, and device checks for revision 41 remain open.
+
+## Campaign board orientation on replay · 2026-12-11
+
+- [Board presentation](../game/puzzle_board.gd) maps between logical and displayed coordinates using the selected horizontal or vertical reflection. All four orientations keep the faces upright and map touch, hints, entrance effects and courier tiles to the displayed cells. The generator and solution search use the original logical board.
+- [Campaign entry](../game/main.gd) selects one of four orientations for each new attempt and excludes the immediately preceding orientation when replaying the same stage. The encrypted save retains the chosen orientation and uses the original view for saves without the field.
+- Godot 4.7.2 checked a tap and drag on each of the four views. The Stage 1 replay check confirmed a different view with the generator output intact. Reloading the encrypted save preserved the new view, one committed move and the remaining cells.
+- Main scene checks exercised all four views at Stages 2, 20, 70, 80, 90, 112, 300 and 10000. Each view picked the expected logical tile and preserved the generated cells and solution. Stage 10000 retained its saved view after reloading.
+
+## Difficulty follow-up against 1.32 · 2026-12-11
+
+- Revision 40 adds [screened openings](../game/campaign_pressure_overrides.gd) for Stages 37, 128, 139 and 168. Stages 112, 146, 148, 204 and 219 retain 1.32 openings. Existing saves keep their recorded revision.
+- The [paired verifier](../tools/verify_pressure_progression.gd) replayed both revisions at seed 49127 on all nine targets. Stage 37 held 10 pairs carried at least five times and raised greedy remaining tiles from 90.26% to 95.45%. Stage 128 reduced sampled alternatives from 25 to 24 and consecutive direct-match states from 12 to 6. Stages 139 and 168 increased greedy remaining tiles. All nine preserved grid, face count and pairs carried at least five times.
+- The campaign replay verified all nine through normal tap and drag resolution with independent seed sources 7283419 and 4159721. Both runs cleared the nine boards in 957 moves each. Spot checks of Stages 1, 38 and 300 matched revision 39. The full CSV flags results carried forward from unchanged stages.
+
+## Courier placement after countdown · 2026-12-11
+
+- [Courier placement](../game/courier_delivery.gd) samples distinct pairs of empty cells. It prefers placements without an immediate tap clear and can use same-row or same-column openings when the preferred placement fails. Every committed pair has a replayable proof in the existing save receipt. A clear before expiry still cancels that delivery.
+- Godot 4.7.2 verified countdown expiry and encrypted receipt replay with exactly two same-row openings. A separate integration case canceled the drop after a player clear. Stages 1, 20, 70, 80 and 90 each accepted four seeded placements after two moves.
+
+## Android 1.32 Closed testing candidate · 2026-12-10
+
+- Version `1.32`, code `36`, package `com.sinproject.ihaveamarmota`. The [signed APK](../builds/android/IHaveAMarmota-1.32-36.apk) is 73,348,418 bytes. The [signed Closed testing AAB](../builds/android/IHaveAMarmota-1.32-Closed-36.aab) is 70,666,321 bytes. Both certificates match their 1.31 counterparts.
+- Bundletool validated the AAB. The universal APK and AAB contain 307 identical game assets, including the revision 39 campaign catalog. APK v2/v3 signatures, 16 KB alignment, the Play update bridge, recovery resources, R8 mapping and disabled ads passed verification.
+- On a disposable offline Android 15 emulator, 1.31 completed Training 1 and entered Training 2. Installing 1.32 with `adb install -r` preserved the original install time and both save-file checksums. Continue Training reopened Training 2 of 3 in 1.32. Play Console upload remains with the user.
+
+## Offline opening screening · 2026-12-10
+
+- [Revision 39](../game/campaign_pressure.gd) selects an offline-screened opening on 53 stages. It assigns faces from the attempt seed and indexes the clear route once instead of screening greedy players during loading. Other stages use revision 38 generation. Existing attempts retain their recorded revision.
+- The [paired verifier](../tools/verify_pressure_progression.gd) passed Stages 1–300 at seed 49127. It improved 52 of the 61 remaining targets, including 17 of 18 through Stage 100. Stage 1 kept 40 faces and 120 tiles, with 80.00% → 80.83% mean tiles remaining after four greedy runs. Twenty-six stages reduced sampled alternatives. Twenty-two yielded fewer proof pairs carried at least five times while retaining a peak of at least 20 pushes. Stage 37 and Stages 112, 128, 139, 146, 148, 168, 204 and 219 retain their prior layouts. Consecutive-stage and human difficulty multipliers remain unverified.
+- The [visible-release verifier](../tools/verify_campaign.gd) cleared all 300 stages at seed source 3196147 in 30,855 moves, with the final 53 curated stages replayed at 3196147 and 794015. Each curated replay used 5,416 moves. Desktop cold entry, saved opening restore and next-stage preparation passed. Android timings remain open.
+- Windows headless generation medians over three seeds were 756 → 2.2 ms for Stage 1 and 2,811 → 6.4 ms for Stage 94. The unchanged Stage 37 stayed near 990 ms. These timings cover board generation before UI animation.
+
+## Balanced pressure and independent random replays · 2026-12-10
+
+- [Revision 38](../game/campaign_pressure.gd) keeps the 40-face, 120-tile Stage 1. It screens alternative routes, reflections and new face assignments against revision 37's board for the same seed. The early campaign tests one additional reflection. Four greedy policies and a full clear proof gate the replacement. The generator reuses baseline scores when available and ends a candidate's greedy check when it can no longer pass.
+- The [paired verifier](../tools/verify_pressure_progression.gd) passed Stages 1–300 at seed 49127. Of the 148 previously unchanged stages, 87 improved in sampled alternatives or mean remaining tiles, including 30 of the 48 at or before Stage 100. Across all stages, 171 improved on at least one measure, with no regression in those two measures. Mean remaining tiles rose from 79.32% to 82.63%.
+- The [visible-release verifier](../tools/verify_campaign.gd) checked one independent seeded opening per stage with seed source 1748023. All 300 cleared through 30,855 moves. Desktop entry, save resume and next-stage preparation passed. Cold generation incurs extra screening work. Android timing and human difficulty percentages remain open.
+
+## Matched-seed difficulty comparison · 2026-12-10
+
+- [Revision 37](../game/campaign_pressure.gd) preserves the 40-face Stage 1 and the revision 36 palette and board-size schedules. New routes are compared with the same-seed revision 36 layout. Up to two alternate routes and one reshuffled face assignment are screened during background generation. Four greedy policies must retain or increase both the count of dead ends and the number of tiles left. A playable clear route is required before a board is displayed.
+- Across eight matched seeds, Stage 1 averaged 2 → 1.375 alternate pairs and 69.53% → 74.17% remaining. Stage 2 averaged 3 → 2.125 and 59.22% → 71.41%. Stage 9 averaged 3 → 2.125 and 63.80% → 71.35%. Stages 2 and 9 also exceeded the revision 35 remaining-tile baselines of 68.85% and 66.77%. These figures measure the scripted policies and the sampled alternatives. [Per-stage comparison](../tools/verify_pressure_progression.gd)
+- Seed 49127 passed paired checks for all 300 stages. None regressed in sampled alternatives, greedy dead-end count or remaining tiles. Of the 300, 37 reduced sampled alternatives, 150 increased remaining tiles, and 152 improved at least one of those two measures. Mean remaining tiles rose from 75.54% to 79.32%. Among Stages 2–300, 31 met the alternative-count target. Desktop scene entry, saved opening restore and next-stage preparation passed. Android timing and human playtesting remain open.
+
+## Forty-face opening and early growth · 2026-12-10
+
+- [Revision 36](../game/campaign_pressure.gd) opens with 40 faces and 120 tiles, adding one face per stage through Stage 11 and rejoining the earlier difficulty and face schedule at Stage 12. Active earlier attempts load their original revision.
+- Across eight matched seeds and four greedy policies, Stage 1 moved from three to two sampled alternative pairs per board. Greedy runs that deadlocked rose from 30/32 to 32/32. Average remaining tiles rose from 62.6% to 69.5%. The proof still reaches a ten-push pair. Stage 2 and Stage 9 greedy samples showed that the shorter early palette does not produce a strictly monotonic difficulty curve.
+- [Campaign replay](../tools/verify_campaign.gd) cleared all 300 stages in 30,855 moves and checked 101 alternate layouts. [Main scene verification](../tools/verify_stage_loading_cache.gd) passed stage entry, encrypted save resume, and next-stage preparation.
+
+## Courier timing across campaign stages · 2026-12-10
+
+- The [shared stage courier](../game/stage_courier.gd) starts at 20 seconds. Repeat waits start at 30 seconds and adjust within 20–40 seconds. The drop timer draws from 10, 11, 12, 13, 14, 15 and 16 seconds, retaining the existing weighting toward shorter timers as the stage continues.
+- Godot 4.7.2 passed 33 timing and integration checks. All seven durations appeared in 10,000 seeded draws at both early and late stage times. The checks also covered tool waits, pause, cancellation and the repeat bounds.
+
+## Expanded Christmas soundtrack and music default · 2026-12-10
+
+- [Snowglobe Lullaby](../game/audio/snowglobe-lullaby.ogg) layers a slow 6/8 flute melody over plucked strings and handbells. [Tinsel Street Parade](../game/audio/tinsel-street-parade.ogg) uses muted trumpet, piano, percussion and sleigh bells. Both [original renders](../tools/generate_seasonal_campaign_music.py) are 24 kHz stereo Ogg Vorbis and total 888,990 bytes.
+- The [Christmas playlist](../game/campaign_music.gd) now shuffles four holiday and six regular tracks, with a holiday track first and each track played once per round. An old eight-track Christmas order resets at the next load. [Settings](../game/settings_menu.gd) defaults music to 6/10, 1.5 dB above the former 5/10 default. The existing volume scale and loaded preferences still apply.
+- Both files decoded with peaks below 0.51 and RMS matching the previous seasonal mix. Godot 4.7.2 passed 112 checks covering dates, shuffle order, playback, crossfades, saved mute, effect preferences and automatic advance from a track's end. Android listening and packaging remain open.
+
+## Android stage loading QA · 2026-12-10
+
+- The rev. 35 device-test APK was re-exported with separate boot, worker, board, curtain and playable timestamps. Godot check-only and APK signature/package verification passed. After reconnect attempts, neither Windows Plug and Play nor ADB listed a physical Android device, so the handset run is pending. No app was installed during this connection attempt.
+- The isolated QA package `com.sinproject.ihaveamarmota.stageqa` uses two matching-signer APKs. The first writes three schema-33 fixtures on Android with the system keystore. The upgraded package restores the three fixtures through the normal Startup and Continue flow, then remakes each stage. The fixture contains the original opening, proof and three recorded moves. Retail package data and online services are outside this harness. [Android verifier](../tools/verify_android_stage_timing.ps1)
+- The initial Android 15 x86_64 run used four emulator CPUs and SwiftShader. New Stages 70, 80 and 90 were ready at curtain end in `1840, 1964, 1978` ms. First legacy Continue took `5910, 10651, 11106` ms with the curtain ending in `1792, 1770, 1797` ms. The board, route, progress and encrypted snapshot checks passed for all three. A physical Android device was not available to ADB.
+- The follow-up removed repeated visibility scans and let the bounded candidate batches use the regular worker queue. The same Android setup measured `1826, 4835, 5755` ms for first Continue and `1933, 1986, 1946` ms for new stages. All original board, route, live move and encrypted snapshot checks remained exact. The first Continue for Stages 80 and 90 still exceeded three seconds on this emulator. Six Windows fixed-seed revision 33 specifications also matched the prior fixtures.
+
+## Guarded campaign progression through Stage 300 · 2026-12-10
+
+- [Revision 35](../game/campaign_pressure.gd) uses precomputed proof routes and reuses each accepted route for Hint. Stage 1 starts with 50 active faces. Stage 300 reaches 100 and completes all 77 remaining debuts. New Shuffle actions allow 220 tiles on the 13 × 17 grid. Historical replays retain their revision's Shuffle rules.
+- [Campaign replay](../tools/verify_campaign.gd) passed all 300 stages, 30,855 clears and 101 alternate layouts. Stages 10000 and 10001 also passed. The [difficulty comparison](../tools/verify_campaign_difficulty.gd) passed 24 paired cases. Four Stage 1 seeds reduced alternate clears from 63 to 3 per board across 12 sampled states. Four Stage 100 seeds reduced the longest direct-match streak from 104 to 12. In a fixed-seed probe, the deepest pair first became playable after 10 pushes at Stage 1, 16 at Stage 75 and 22 at Stages 90 and 100 along the verified route.
+- On Windows, Stage 1 generation and proof took 19 ms total across four seeds, down from 8,396 ms. Stage 100 took 28 ms across four seeds, down from 5,335 ms. [Main scene verification](../tools/verify_stage_loading_cache.gd) passed cold entry, encrypted resume, next-stage preparation and reset. [Shuffle verification](../tools/verify_chain_shuffle.gd) passed 704 boards. Saved shuffles restored exactly at revision 34 with 218 tiles and revision 35 with 220 tiles. Android timing and player testing remain open.
+
+## New stage readiness during the maple reveal · 2026-12-10
+
+- [Stage presentation](../game/main.gd) installs the board as soon as preparation completes, including during the reveal. [Board entrance](../game/puzzle_board.gd) uses the time remaining in the curtain. Symbol atlases are already preloaded by the board script. New openings validate and retry in the background, and independent opening candidates run in parallel with the original tie order.
+- In a Windows Godot 4.7.2 headless run at 60 FPS, new Stages 1, 2, 3, 10, 19, 38, 56, 65, 70, 75, 80, 90, 250 and 10000 were playable in 1.773–1.804 seconds. A timed fixture completed generation during the reveal and installed the board at 1.236 seconds, before the curtain ended. Android device timing remains open.
+- The [transition regression](../tools/verify_stage_transition_timing.gd) passed again with the final wave budget. In the delayed-preparation fixture, the board was installed at 1.226 seconds and the entrance wave finished by the end of the reveal.
+
+## Legacy campaign save recovery · 2026-12-10
+
+- [Startup](../game/startup.gd) reads the existing encrypted progress while the splash is visible and prepares only the active uncached legacy opening. [Stage recovery](../game/stages.gd) evaluates independent candidates in parallel, then selects them in original order with the same score and tie rules. [Resume](../game/main.gd) reuses that opening, replays saved actions, validates the original proof and writes the opening cache. A failed seeded replay leaves progress intact and offers Retry.
+- The [upgrade verifier](../tools/verify_legacy_stage_upgrade.gd) starts the real Startup scene using isolated encrypted revision 33 fixtures with three committed moves and no opening cache. With seed `49127`, Stages 1, 2, 3, 70, 80 and 90 were playable `1777, 1776, 1778, 1785, 1777, 1804` ms after immediate Continue. All six matched the original opening, route, live cells, move history and tool counts. The headless Windows 60 FPS run excludes Android and measures splash separately.
+- Sequential and parallel generation also produced identical solvable specifications for one sampled stage each in revisions 22–33, including Stages 105 and 110. The offline campaign regression passed 17 checks.
+
+## Compact campaign board growth · 2026-12-10
+
+- [Campaign revision 34](../game/stages.gd) grows from 10 × 12 to 13 × 17 by Stage 75. Each milestone adds one row or column, 9–10 stages apart. The largest board opens with 220 tiles and one corner empty. The complete schedule is in the [campaign rules](PAIR_SLIDE_GAMEPLAY.md#starting-campaign-and-seeded-generation).
+- Godot 4.7.2 replayed 7,521 clear commands across 90 boards, covering every Stage 1–75 opening, Stages 76, 100, 167 and 10001, and alternate seeds at the growth milestones and two later stages. Verification checked even symbol counts, reserved pairs, an adjacent opening and drag commands reachable through the normal drop rules. [Campaign verifier](../tools/verify_campaign.gd)
+- The desktop Mobile render gave the Stage 75 board 97.9% of the viewport width at 432 × 769 and 360 × 800 pixels, with clear space for the header and tools. The shuffled board cleared in 109 moves. A revision 33 Stage 75 resume kept its 14 × 18 grid and 250 remaining tiles after the saved opening move. Android device testing is pending.
+
+## Stage loading and maple transition · 2026-12-10
+
+Historical baseline. [Current-stage-only loading](#current-stage-only-loading-and-legacy-resume--2026-12-11) replaced next-stage preparation.
+
+- [Campaign loading](../game/main.gd) prepares one randomly seeded next stage after a victory using its predecessor's saved difficulty profile. It saves only the active opening and proof inside the existing encrypted progress envelope. Older saves can regenerate the same seeded opening. Reset invalidates the queued preparation and starts the existing training flow.
+- The [maple curtain](../game/leaf_transition.gd) closes in 0.84 seconds, holds for 0.12 seconds and reveals in 0.80 seconds while leaves keep falling. Its real-time cutoff is 1.90 seconds. Slow generation keeps the preparation dialog available after reveal.
+- Using seed `49127`, all six revision 33 opening specifications remained identical after optimizing move scans. Generation plus route indexing for Stages 1, 2, 3, 70, 80 and 90 went from `3117, 5138, 4897, 14960, 21360, 20515` ms to `1457, 3029, 3862, 8769, 11896, 12044` ms. Current revision 34 uses the compact campaign and recorded `1429, 234, 234, 627, 1289, 1448` ms for the same stages and seed. Android timing remains open.
+- The [loading verifier](../tools/verify_stage_loading_cache.gd) exercised Main at 60 FPS in headless Godot 4.7.2 with an isolated desktop profile. The six first entries took 1.780–1.814 seconds until playable. Disk resume took 1.767–1.812 seconds. Simulated Stage 89 victory prepared Stage 90 in 1.177 seconds, and opening the prepared stage took 1.780 seconds. Reset invalidation and all 17 offline campaign checks passed.
+- Three additional seeds (`0`, `19737`, `2147483647`) produced valid proofs for all 18 revision 34 samples and took 227–1364 ms for generation and route indexing. The first resume of a revision 33 save that lacks an opening cache still rebuilds that exact old board before storing the cache.
+
+## Seasonal campaign music · 2026-12-10
+
+- The [original score renderer](../tools/generate_seasonal_campaign_music.py) adds White Cedar Waltz and Sleighlight Shuffle for Christmas, and Lantern Courtyard and Spring Gate Procession for Lunar New Year. Four 24 kHz stereo Ogg Vorbis tracks total 1,477,944 bytes.
+- [Campaign music](../game/campaign_music.gd) uses the same device dates as seasonal artwork. Each holiday adds its two tracks to the six regular tracks. Every holiday shuffle round begins with a seasonal song and plays all eight before repeating. Existing 1.35-second crossfades, pause and volume work with the expanded list. Home, Training and Stage Clear keep their existing tracks.
+- Godot 4.7.2 Desktop passed `SEASONAL_MUSIC_QA checks=102 failures=0`: date boundaries, full shuffle rounds, saved and legacy orders, transition gains, pause, mute, playback and advance. All four files decoded and passed peak and sustained signal checks. `SEASONAL_MUSIC_ANDROID_PACK_OK tracks=4` verified the Android resource export. Signed packaging and Android listening remain pending.
+
+## Faster maple stage transitions · 2026-12-10
+
+This entry records the previous timing. See [current stage loading](#stage-loading-and-maple-transition--2026-12-10).
+
+- The [maple curtain](../game/leaf_transition.gd) closes in 0.68 seconds, holds briefly at full cover, and reveals in 0.63 seconds. A real-time clock targets a 1.5-second limit. Cold generation continues in the background with a preparation dialog after the curtain. Same-session Continue uses the current generated stage data, and the 0.64-second board entrance can run during reveal.
+- Godot 4.7.2 Windows Mobile/D3D12 measured 1.398–1.406 seconds of curtain time through Training, Stage 1 entry, Continue, Restart, Stage 75 entry, and Home. Same-session Continue installed the board in 1.400 seconds. Cold Stage 75 installed in 18.660 seconds while the curtain exited in 1.400 seconds. The [timing verifier](../tools/verify_stage_transition_timing.gd) uses an isolated profile. Android device timing and packaging remain open.
+
+## Android 1.31 Closed testing candidate · 2026-12-08
+
+- Version `1.31`, code `35`, package `com.sinproject.ihaveamarmota`. The [signed APK](../builds/android/IHaveAMarmota-1.31-35.apk) is 70,651,343 bytes. The [signed AAB](../builds/android/IHaveAMarmota-1.31-Closed-35.aab) is 68,169,152 bytes. Both signatures match 1.30. Bundletool, APK v2/v3, Android API 24–36 and 16 KB alignment checks passed.
+- Both archives include the latest courier timing, 26 expansion faces, the random name suggestion, two holiday stage backgrounds and campaign revision 33. `RELEASE_CONTENT_OK` verified seven changed scripts, the imported face atlas, all 12 seasonal images, R8, the Play update bridge and backup resources. `ADMOB_APK_OK mode=disabled` passed.
+- An offline Android 15 emulator played 1.30 through Training 1, then installed the signed 1.31 APK using `pm install -r`. The original install timestamp and saved file SHA-256 were identical after installation. Continue Training opened Training 2 of 3. Play Console upload is pending user action.
+
+## Planning difficulty and returning faces · 2026-12-08
+
+- Revision 33 adds one kiwi pair and one watermelon pair from the existing early fruit atlas. Stage 1 keeps its 120-tile board and grows from 48 to 50 kinds.
+- The generator targets one third as many alternative clearable pairs at 12 evenly spaced positions along a verified route. Each candidate preserves the five-push pair count, at least 95% of the carried distance, and the revision 32 ceiling on direct matches and consecutive direct-clear opportunities. [Generation rules and exact check commands](PAIR_SLIDE_GAMEPLAY.md#starting-campaign-and-seeded-generation).
+- For seeds 0 and 49127, Stage 1 fell from 88 to 63 alternatives, Stage 7 from 126 to 91 and Stage 50 from 164 to 110. An isolated Main scene restored revisions 32 and 33 after one Stage 1 move and loaded distinct textures for kiwi and watermelon. The offline campaign check passed 17 checks. Threefold difficulty and Android gameplay remain unverified.
+- The randomized first-match scan on seed 49127 cleared Stages 1, 7 and 15 in 9 of 36 revision 32 runs and 3 of 36 revision 33 runs. This is a threefold reduction in success for that policy and sample. Run the difficulty verifier with `-- --planning-strategy` to reproduce it.
+- `PLANNING_OK` verified 28 boards across 14 stages. In the same-seed comparison, 18 boards had fewer alternatives and 10 held. The Stage 75, 76 and 166 samples kept the existing layout. The general opening verifier passed 272 moves and four alternate layouts across Stages 1–4.
+
+## Shorter courier waits and countdowns · 2026-12-08
+
+- [StageCourier](../game/stage_courier.gd) starts at 30 seconds, with one second added per clear before the first appearance. Repeat waits start at 40 seconds and carry their adjusted value between passes. Every ten active seconds subtracts one second and each clear after the first appearance adds one second, bounded to 30–60. Hint, Undo and Shuffle restart only the current wait at 10 seconds, with later adjustments still applied. Pause freezes both clocks.
+- Drop countdowns are 10, 12, 13, 14, 15, 16 or 20 seconds. Their probabilities shift continuously from the start through the first six minutes of active stage play. The first distribution favors 16 or 20 seconds (60% combined), while at six minutes 10, 12 or 13 seconds have a combined 77% chance. Clearing a pair cancels the pending drop while preserving the stage time used for future draws.
+- Godot 4.7.2 passed `COURIER_CLOCK_QA checks=33 failures=0` and 10,000 seeded countdown draws. The checks cover repeat bounds and carryover, pause, all tool entry points, cancellation, the allowed countdowns and the shift toward shorter durations.
+
+## Expanded campaign palette · 2026-12-08
+
+- Revision 32 adds six new pairs at Stage 1, two at Stage 2 and one at each Stage 3–20. Stage 1 grows from 42 to 48 kinds. Stage 20 has 98 kinds and retains all 26 new faces in later play. Existing attempts replay under the original generation revision.
+- [The runtime atlas](../game/art/campaign-expansion-symbols.png) stores 26 original 64 × 64 sprites in 182,986 bytes. The [two reserve designs](../reference/art/campaign-expansion-spares.png) are excluded from Android exports. ImageGen masters are `20d1bc40-2fca-4c0a-9351-0f97bb82799d` and `38ef2583-ff52-4822-94e1-7a68d01add04`. The six reaction designs use original cartoon objects.
+- Godot verified complete routes and unchanged carry depth for 27 sample stages covering all 1–20 debuts and the 104-pair and 14 × 18 limits. Same-seed Stage 1 non-witness same-symbol combinations fell from 112 to 56. Visible opportunities along those saved routes matched revision 31. The general verifier replayed 272 moves across four stages, and the Main scene restored a revision 31 attempt with its saved move. The atlas passed the image budget and is included in 1.31.
+
+## Adjacent-stage combo curve · 2026-12-08
+
+- Revision 31 compares each candidate's visible pairs per clear and longest consecutive direct-match run against the previous stage. The 1.4 target is applied to both metrics as a reciprocal. It keeps the previous revision's five-push pair floor and uses a verified candidate when the target cannot be met. Continue preserves the reference with the original seed and moves.
+- In Godot 4.7.2, the new 14 × 18 layout at Stage 75 reduced the two seeded samples from 138 and 115 direct opportunities to 3 each, and the longest runs from 50 and 40 steps to 1 each. Stage 74 had 37 opportunities and a 9-step run per seed. Stage 76 held at 3 opportunities and a 1-step run. The game still allows dead ends away from the verified route.
+- `COMBO_CURVE_OK` replayed 30 openings across Stages 1–8, 29–31 and 73–76 at seeds 0 and 49127. Stage 1–8 direct opportunities were 37, 9, 6, 2, 2, 2, 2 and 2 per seed. Every sample cleared. The general campaign smoke test also replayed four fresh openings and four alternate layouts.
+- The isolated Main scene restored Stage 75 in revisions 30 and 31 with the saved move. Revision 31 also retained the prior-stage reference. The offline campaign check passed 17 checks. Human difficulty, the 40% target across the campaign, and Android runtime remain unverified.
+
+## Guest registration name suggestions · 2026-12-08
+
+- The guest registration modal in [main.gd](../game/main.gd) fills the editable field on first open with one of 100 unique English stems and a random number from 1000 to 9999. The field preserves the player's draft across retries. Only manual confirmation starts the existing registration flow.
+- Godot 4.7.2 reported `REGISTRATION_NAME_QA checks=112 failures=0` in an isolated profile with the online endpoint disabled. The checks covered all stems, tutorial completion, confirmation, edits, retries, cleared drafts and the existing sign-in path. Included in 1.31.
+
+## Fewer direct campaign matches · 2026-12-08
+
+- Campaign generation revision 30 ranks verified layouts by visible straight-line match opportunities after each planned clear. Candidates must preserve the revision 29 count of pairs carried at least five times and avoid lengthening runs of consecutive steps with a direct match. Revision 29 is the same-seed fallback. Move rules and the ability to reach a dead end on another route are unchanged.
+- [Shared campaign rules](PAIR_SLIDE_GAMEPLAY.md#starting-campaign-and-seeded-generation) describe the comparison command. Godot 4.7.2 reported `COMBO_GUARD_OK boards=18 direct=(4421, 875)` across stages 1, 2, 3, 4, 7, 10, 20, 50 and 75 at seeds 0 and 49127. Stage 1 went from 80 to 37 opportunities and from 25 to 9 consecutive steps with an opportunity in both seeds.
+- The isolated Main scene restored an in-progress Stage 1 with its original seed and saved move under revisions 29 and 30. `OFFLINE_CAMPAIGN_OK checks=17` passed. The 10× player difficulty and 40% per-stage increases remain unverified.
+
 ## Courier wait carries between passes · 2026-12-08
 
 - [StageCourier](../game/stage_courier.gd) starts the first wait at 40 seconds. A clear adds one second to the current wait. Repeats start at 50 seconds, decrease by one second per ten seconds of active stage play and increase by one second per clear after the first appearance. The repeat interval carries across passes and clamps to 30–70 seconds.
 - Hint, Undo and Shuffle cancel any pending drop and start a one-time 20-second wait that still responds to active-play reductions and matches. The repeat interval continues independently. Pause holds both the appearance clock and the drop countdown. The 10/15/20/25-second drop selection and its visual effects remain as in 1.30.
-- Godot 4.7.2 clean import and `COURIER_CLOCK_QA checks=27 failures=0` verified first and repeated appearances, both bounds, inherited timing, pause/resume, the drop signal, and the normal Hint, Undo and Shuffle entry points. Signed Android packages are pending.
+- Godot 4.7.2 clean import and `COURIER_CLOCK_QA checks=27 failures=0` verified this timing before the [shorter courier waits](#shorter-courier-waits-and-countdowns--2026-12-08) replaced it.
 
 ## Seasonal stage backgrounds · 2026-12-08
 
 - The dated Christmas and Lunar New Year stage illustrations replace the standalone ornaments. `game/holiday_stage_decor.gd` loads the selected JPEG as a full-rect, input-transparent layer behind the board, labels and controls. Home and Training use their own art. Expired or missing files fall back to the regular playfield.
-- The two 630 × 1121 JPEGs total 165,976 bytes. Godot 4.7.2 Mobile/D3D12 passed `STAGE_BACKGROUND_QA checks=26 failures=0` at 432 × 769 and 360 × 800, including a 14 × 18 grid with unchanged cells and bounds. The 78-image budget passed. `STAGE_BACKDROP_PACK_OK backgrounds=2` confirmed both JPEGs in the Android resource export. An updated APK and AAB are pending.
+- The two 630 × 1121 JPEGs total 165,976 bytes. Godot 4.7.2 Mobile/D3D12 passed `STAGE_BACKGROUND_QA checks=26 failures=0` at 432 × 769 and 360 × 800, including a 14 × 18 grid with unchanged cells and bounds. The 78-image budget passed. `STAGE_BACKDROP_PACK_OK backgrounds=2` confirmed both JPEGs in the Android resource export. Both signed 1.31 archives include the backgrounds.
 
 ## Android 1.30 Closed testing candidate · 2026-12-08
 

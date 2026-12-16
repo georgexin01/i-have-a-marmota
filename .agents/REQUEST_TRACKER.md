@@ -1,11 +1,159 @@
 # Marmota request tracker
 
+## 2026-12-16 — Campaign victory design
+
+[Implemented the selected layout](PROJECT_PROGRESS.md#2026-12-16--campaign-victory-animation) with staggered stars, gold particles, rank movement and localized Hint or Shuffle reward flight. No new scoring rules.
+
+## 2026-12-16 — Cached rank and reconnect
+
+[Client and server checks](PROJECT_PROGRESS.md#2026-12-16--offline-rank-snapshots) passed locally. Existing online eligibility rules remain. Deploy Code.gs only with owner approval. Rebuild Android for client changes.
+
+## 2026-12-16 — Two tools and seasonal home
+
+Implemented direct labeled rewarded ads, removal of Undo, one random victory reward, popup readability and seasonal music. See [source checks](PROJECT_PROGRESS.md#2026-12-16--post-142-source-changes). Existing 1.42 binaries predate these changes.
+
+## 2026-12-16 — 1.42 (46)
+
+Prepare a signed universal APK and Closed Testing AAB with Google sample ads only. Owner handles upload. See [verification](PROJECT_PROGRESS.md#2026-12-16--142-46-closed-testing).
+
+## 2026-12-16 — Milestone ads and tool glow
+
+Source and desktop checks complete. Include the updated MarmotaDemoAds.java and tool_reward_glow.gd on next clean build. Validate Google sample playback on Android before distribution.
+
+## 2026-12-16 — Godot timing substituted by request
+
+Desktop timing and release files complete for 1.41 (45). Physical timing, installed APK and ad playback remain unverified. User handles Closed Testing upload.
+
+## 2026-12-16 — Android timing gate and stages 1–200
+
+Tail retry threshold now nine. Rebuild isolated stageqa fixtures for revision 53 and test 60/70/75/80/90 on a physical handset. Require playable by curtain and within 3000 ms. Only then prepare local APK and closed-test AAB. No upload.
+
+## 2026-12-16 — Reduce repeated campaign endgames
+
+Revision 54 rewires the tail and retries striped routes from one third and 53% when more than 18 aligned clears remain. Fresh and restored boards share opening hint commands. See [paired replay results](PROJECT_PROGRESS.md#2026-12-16--mixed-campaign-routes-revision-54). Growth is a selection target, not a guaranteed change in human difficulty. Android latency remains unmeasured.
+
+## 2026-12-14 — Physical QA pending
+
+1.39 isolated device APK at %LOCALAPPDATA%/MarmotaToolchain/mar139-device/device.apk passed campaign-consent, sample ID scan and backup disabled. Only use com.georgexin01.ihaveamarmota.adsqa after checking target device and package absence. Test home then QA button and verify all three earned/closed events, single grants, repeat rejection and next-stage reset. Never install the 1.40 distribution build for isolated QA. No upload.
+
+## 2026-12-14 — 1.39 startup and ads
+
+Fresh startup succeeded. Original Activity destruction trigger remains unknown. Isolated sample videos passed for all three tools and duplicate prevention. See [progress](PROJECT_PROGRESS.md). No runtime change or publication.
+
+## 2026-12-14 — Developer site
+
+Cloudflare policy and seller file verified. Play Store contact website was empty. Saving this field publishes immediately. Confirm separately before publication. AdMob verification pending.
+
+## 2026-12-14 — Rewarded placement
+
+Created the shared +1 unit in AdMob. No Play match for the closed track. Verify public developer site, app-ads.txt, approval and disclosures before switching builds. No live ad requests enabled.
+
+## 2026-12-13 — 1.39 closed build
+
+15 seconds is the unique rarest outcome at 1% throughout. Other timers remain 17–23 and 25 seconds. Verified every second through 900 seconds and tested cancellation and single-pair delivery. Owner uploads the AAB.
+
+## 2026-12-13 — Courier timing
+
+Added five seconds to appearance, repeat bounds/default, per-match delay, tool restart and all eight countdown outcomes in game/stage_courier.gd. Pressure schedule and animation durations unchanged.
+
+## 2026-12-13 — Sample rewarded ads for closed testers
+
+1.38 (42) signed APK/AAB prepared for owner upload. CAMPAIGN_TOOL_ADS_OK covers Hint, Undo and Shuffle once per tool per attempt, restart, cancellation, duplicate callbacks and the existing unavailable-ad fallback. Verify video delivery on Play-installed phones separately.
+
+## 2026-12-13 · Android 1.37
+
+Signed APK and Closed testing AAB delivered locally. See PROJECT_PROGRESS.md for verification. Owner uploads to Play Console.
+
+## 2026-12-13 · Reduce mirrored layouts
+
+Revision 53 staggers eligible edges while retaining opening taps, pressure targets and old attempts. Isolated mirror matches and direct follow-up clears remain possible. See PROJECT_PROGRESS.md for measured results.
+
+## 2026-12-13 · Lower campaign pressure again
+
+Revision 52 targets 30% below revision 51 on fresh attempts. Preserve progression parameters and existing attempts. See PROJECT_PROGRESS.md for measured variation.
+
+## 2026-12-13 · Courier timing
+
+game/stage_courier.gd uses 30s first, 40s repeat (30–40s), +2s per match, 20s tool delay. Countdown draws 12–18 or 20 seconds with probability curves at 0, 6 and 10 minutes.
+
+## 2026-12-12 · Easier campaign starts
+
+Revision 51 supersedes the single adjacent pair requirement on new attempts. See PROJECT_PROGRESS.md for seeded checks and limits. Existing saves retain their layout.
+
+## 2026-12-12 · Training once
+
+Only new guests take the course. Preserve unfinished guest lessons and suppress repeated introductions. Registered accounts and Reset All Stages skip training. See PLAYER_FLOW_AND_RETRIES.md.
+
+## 2026-12-12 · Full boards without clusters
+
+Revision 50 applies to new campaign starts and replay. The single adjacent pair is required to create sliding space. Continue preserves existing attempts. See PAIR_SLIDE_GAMEPLAY.md for the changed late-game geometry and verification.
+
+## 2026-12-12 · Ambient Home and stage browser
+
+Home animation ignores input. Align LIGHTS to the uncropped 140 × 240 reference for each Startup wallpaper. StagePicker retains six map stops. More Stage opens 20 stages per page with arrow navigation only. Selection still passes through Main's save and unlock checks.
+
+## 2026-12-12 · Reusable stage map
+
+Six nodes per page. Campaign wins animate the courier and sparks before the existing victory choices. The world repeats across pages and progression continues beyond milestone 10000. No change to saves or stage generation.
+
+## 2026-12-12 · Christmas theme and planet preview
+
+Startup and Home share Marmota Sleigh year-round. Original recording backed up in builds/marmot-morning-original.ogg. Stage selection unchanged pending map design feedback.
+
+## 2026-12-12 · Ease campaign and preserve recovery stages
+
+Revision 49 reduced greedy leftovers versus 48 on 298/300 sampled stages including all 46 previous regressions. All 30 recovery stages eased versus their preceding stage (mean 9.42%). Stages 20 and 50 exceeded their own older scores. Seven stages had more stuck greedy runs. Exact per-stage reductions and player win rates remain unverified. See [progress](PROJECT_PROGRESS.md).
+
+- [Courtesy tool refill](PROJECT_PROGRESS.md#courtesy-tool-refill) shares the one-use allowance per tool per attempt with rewarded ads.
+
+- [Pause actions](PROJECT_PROGRESS.md#pause-actions) share round controls and a borderless maple and misty hills background with recovery and loss dialogs. Recovery shows available Shuffle and Undo actions.
+
+- [Revision 48](PROJECT_PROGRESS.md#revision-48) adds a recovery stage every ten levels and a capacity-limited rebound.
+
+- [Revision 47](PROJECT_PROGRESS.md#revision-47) eases campaign entry and varies new layouts. Existing attempts keep their saved revision.
+
 Record each user-facing change here or link to its owning project note. Use [project progress](PROJECT_PROGRESS.md) for the latest check and environment. Reopen an item when new evidence or a corrected specification changes it.
 
 | Request | Current state | Evidence or remaining work |
 |---|---|---|
-| Start couriers at 40 seconds, carry a 30–70 second repeat interval, and restart the wait at 20 seconds for tools | Clears add one second without restarting the clock. Pause preserves progress. All 27 Godot checks passed | [Courier wait carries between passes](PROJECT_PROGRESS.md#courier-wait-carries-between-passes--2026-12-08). Signed packaging pending |
-| Apply the approved Christmas and Lunar New Year illustrations to the stage border and background | Replaced the standalone ornaments with full-stage artwork behind the tiles and controls | [Seasonal stage backgrounds](PROJECT_PROGRESS.md#seasonal-stage-backgrounds--2026-12-08). Two portrait sizes and 14 × 18 layout passed. Signed packaging pending |
+| Prepare Android 1.36 APK and Closed testing AAB | Both signed packages verified at code 40, including byte-identical game content and the honey-jar fix | [Android 1.36 Closed testing candidate](PROJECT_PROGRESS.md#android-136-closed-testing-candidate--2026-12-11). Owner Play upload pending |
+| Package all inherited stage updates for Android 1.34 and confirm upgrade from 1.33 | Signed APK and Closed testing AAB include all 83 catalogs. Android 15 in-place upgrade preserved the save and resumed Training 2 | [Android 1.34 Closed testing candidate](PROJECT_PROGRESS.md#android-134-closed-testing-candidate--2026-12-11). Owner Play upload pending |
+| Fix the Stage 1 honey-jar countdown ending without a delivery | Reproduced 96→96. Godot and Android 15 verified 96→98 and both highlights on the reconstructed board. Signed 1.35 APK passed emulator upgrade | [Courier delivery after off-route moves](PROJECT_PROGRESS.md#courier-delivery-after-off-route-moves--2026-12-11) |
+| Add one matching pair after the courier countdown and expire its green highlights | Godot and Android 15 passed delivery, timed glow expiry, normal Shuffle and exact save reload. Signed 1.34 APK passed the emulator update check | [Android 1.34 courier fix](PROJECT_PROGRESS.md#android-134-courier-fix--2026-12-11). Physical handset verification pending |
+| Apply Stage 1 templates to the remaining 83 campaigns and measure picker-to-playable time on Android | Revision 46 covers all 83 stages. All 15 follow-up stages passed their paired comparison, independent replay and Android emulator timing | [Final inherited stage coverage](PROJECT_PROGRESS.md#final-inherited-stage-coverage--2026-12-11). Physical handset timing is open |
+| Expand Stage 1 past 100 routes and cover the remaining stages within the entry budget | Stage 1 has 111 verified routes. Revision 45 adds diverse catalogs on 78 more stages and caches existing routes on the remaining 83. Stage 10 and Stage 28 demonstrate offline prefix inheritance on larger boards | [Expanded openings and entry budget](PROJECT_PROGRESS.md#expanded-openings-and-entry-budget--2026-12-11). All 33 desktop entry samples were under three seconds. Handset timing and additional route diversity on the 83 cached stages remain open |
+| Replace reflected openings with genuinely different first-third routes across Stages 1–300 | Revision 44 stores 482 screened entries on 139 stages. Stage 1 has 15 routes and 13 opening positions. Restart skips the previous opening pair | [Rebuilt campaign openings](PROJECT_PROGRESS.md#rebuilt-campaign-openings--2026-12-11). The 100-per-stage target and the human difficulty multipliers remain unverified |
+| Require installation when Play confirms an available update | Standalone overlay with Update now only. Godot verified focus and dismissal behavior and both store routes | [Required Play update overlay](PROJECT_PROGRESS.md#required-play-update-overlay--2026-12-11). Live Play delivery pending |
+| Bump to 1.33 and prepare signed Android packages for Closed testing | APK and AAB verified and saved in `builds/android/`. An in-place 1.32 upgrade preserved all three save-file checksums and resumed Training 3 | [Android 1.33 candidate](PROJECT_PROGRESS.md#android-133-closed-testing-candidate--2026-12-11). User will upload the AAB |
+| Diversify the first third of Stages 1–300 with similar difficulty and remember each stage's previous design | Revision 43 adds 190 screened options across 125 stages and saves the previous design per supported stage | [First-third routes](PROJECT_PROGRESS.md#distinct-routes-in-the-first-third--2026-12-11). Per-stage coverage is 2–6 for the updated stages. The 100-design target remains open |
+| Keep stage difficulty after Shuffle and prevent expired courier glow from returning | Campaign shuffle screens every new layout for the current stage. Godot verified 30 paired layouts, an encrypted restore and courier glow expiry across Shuffle | [Campaign Shuffle spacing and courier highlight](PROJECT_PROGRESS.md#campaign-shuffle-spacing-and-courier-highlight--2026-12-11) |
+| Restore 39-pair Shuffle difficulty on Stages 112, 146, 148, 204 and 219 | All five increased paired greedy stalls and retained multi-push depth. Old saves, the new receipt and the Undo boundary passed desktop tests | [39-pair Shuffle](PROJECT_PROGRESS.md#harder-shuffle-with-39-pairs--2026-12-11). 15 paired and 30 independent layouts cleared through player-visible moves |
+| Move high-stage opening screening out of runtime for Stages 70, 80 and 90 | Four pre-screened templates per stage in revision 42. All 12 preserved source metrics and proof. Windows and Android 15 emulator passed fresh entry at curtain end | [Pre-screened Stages 70, 80 and 90](PROJECT_PROGRESS.md#pre-screened-stages-70-80-and-90--2026-12-11). Physical handset timing pending |
+| Reduce direct matches on Stages 112, 146, 148, 204 and 219 and preserve push depth | Revision 41 reduces direct opportunities on all five. Stage 112 retains its prior greedy result, and the other four trade a lower simulated remaining-tile rate for shorter direct runs | [Shorter direct-match runs](PROJECT_PROGRESS.md#shorter-direct-match-runs-on-five-stages--2026-12-11). Five paired and ten independent opening replays passed |
+| Vary the displayed tile positions across campaign attempts without rerunning difficulty search | Four orientations are available. Replaying the active stage changes its orientation and Continue retains the saved view | [Campaign board orientation on replay](PROJECT_PROGRESS.md#campaign-board-orientation-on-replay--2026-12-11) |
+| Revisit the nine remaining stages against 1.32, prioritizing Stage 37 | Revision 40 improves Stages 37, 128, 139 and 168. Five stages retain the 1.32 layout | [Difficulty follow-up](PROJECT_PROGRESS.md#difficulty-follow-up-against-132--2026-12-11). Nine paired replays and 18 independent opening replays passed |
+| Insert the delivered pair after countdown expiry and cancel it when the player clears a pair first | Verified two-slot insertion, cancellation, and encrypted receipt replay | [Courier placement after countdown](PROJECT_PROGRESS.md#courier-placement-after-countdown--2026-12-11) |
+| Package the verified campaign as 1.32 (36) and test upgrade from 1.31 | Signed APK and Closed testing AAB are in `builds/android/`. Android 15 resumed Training 2 after an in-place upgrade with identical saved files | [Android 1.32 candidate](PROJECT_PROGRESS.md#android-132-closed-testing-candidate--2026-12-10). User will upload the AAB. Nine difficulty targets remain deferred |
+| Improve the remaining 61 stages, keep 40 Stage 1 faces, and lower cold opening work | Revision 39 moves route screening offline on 53 stages. It improves 52 of 61 targets, including 17 of 18 through Stage 100 | [Offline opening screening](PROJECT_PROGRESS.md#offline-opening-screening--2026-12-10). All 300 stages had an independently seeded clear route. Nine targets remain at revision 38 difficulty on the matched seed |
+| Improve the 148 previously unchanged stages and verify randomized openings through Stage 300 | Revision 38 uses measured route, reflection and face candidates. Same-seed tests improved 87 of the 148, including Stages 70, 80 and 100 | [Balanced pressure and random replays](PROJECT_PROGRESS.md#balanced-pressure-and-independent-random-replays--2026-12-10). All 300 independent random openings cleared. The requested human difficulty multipliers remain unverified |
+| Repair the Stage 2 and Stage 9 difficulty regressions and compare harder boards stage by stage | Revision 37 screens extra routes and uses selected repeated-face groups for the early boards | [Matched-seed difficulty comparison](PROJECT_PROGRESS.md#matched-seed-difficulty-comparison--2026-12-10). Human difficulty multipliers remain unverified |
+| Start Stage 1 with 40 faces, increase early face counts and keep the campaign challenging | Revision 36 has a guarded 40-face opening, restores one face per stage through Stage 11 and rejoins revision 35 growth at Stage 12 | [Forty-face opening](PROJECT_PROGRESS.md#forty-face-opening-and-early-growth--2026-12-10). Stage 1 alternatives fell from three to two. Exact human difficulty multipliers remain unverified |
+| Add two more original Christmas tracks and raise the default background music volume by about 20% | The Christmas pool now has four seasonal songs. Music defaults to 6/10 with the existing preference scale | [Christmas soundtrack expansion](PROJECT_PROGRESS.md#expanded-christmas-soundtrack-and-music-default--2026-12-10). Godot passed 112 checks. Android listening remains open |
+| Verify fresh and first-upgrade loading on an Android handset for Stages 70, 80 and 90 | Two signed APKs use an isolated package and encrypted legacy fixtures. Android 15 emulator passed save integrity and fresh playability | [Android stage loading QA](PROJECT_PROGRESS.md#android-stage-loading-qa--2026-12-10). Waiting for an authorized physical device |
+| Increase Stage 1 difficulty, deepen later group-push dependencies, spread face growth to Stage 300, and reduce repeated generation work | Guarded opening proofs, dead-end screening, 50–100 active faces, and a reused Hint index | [Guarded campaign progression](PROJECT_PROGRESS.md#guarded-campaign-progression-through-stage-300--2026-12-10). All first 300 stages and Godot round-trip checks passed. Human difficulty multipliers and Android timing remain open |
+| Finish new-stage preparation and tile entrance by the end of the maple transition | Installs prepared boards during the reveal, runs opening retries in the background and fits the tile wave inside the reveal budget | [New stage readiness](PROJECT_PROGRESS.md#new-stage-readiness-during-the-maple-reveal--2026-12-10). Fourteen Windows samples under two seconds. Android timing pending |
+| Speed up first Continue after an upgrade across legacy stages and preserve the same saved attempt | Splash starts exact recovery for the active stage. Revision 33 fixtures for Stages 1, 2, 3, 70, 80 and 90 continued in about 1.8 seconds with three saved moves | [Legacy campaign save recovery](PROJECT_PROGRESS.md#legacy-campaign-save-recovery--2026-12-10). Android timing pending |
+| Grow the campaign to 13 × 17 by Stage 75 and bring the board close to the screen edges | Revision 34 adds one row or column every 9–10 stages, keeps one corner cell empty at maximum size and verifies a clearance route before play | [Compact campaign board growth](PROJECT_PROGRESS.md#compact-campaign-board-growth--2026-12-10). Stages 1–75, later samples, desktop layout, Shuffle and legacy resume passed. Android device testing is pending |
+| Generate and save only the active stage, and speed up the first Continue of older saves | Windows verified Home, scene reload, clearing and fresh replay. Android 15 emulator restored the same uncached Stage 70, 80 and 90 saves in under 2 seconds after Continue. Physical handset verification is pending | [Current-stage-only loading and legacy resume](PROJECT_PROGRESS.md#current-stage-only-loading-and-legacy-resume--2026-12-11) |
+| Add two original Christmas and two original Lunar New Year tracks to the game | Four tracks join the stage shuffle during their holidays, with crossfade, pause and volume support | [Seasonal campaign music](PROJECT_PROGRESS.md#seasonal-campaign-music--2026-12-10). Godot and Android resource export passed. Signed packaging pending |
+| Shorten the maple stage transition to about 1.5 seconds and under two seconds | The curtain uses a real-time clock and exits independently of board generation. Same-session Continue reuses the generated board data | [Faster maple stage transitions](PROJECT_PROGRESS.md#faster-maple-stage-transitions--2026-12-10). Android timing and packaging pending |
+| Release signed 1.31 APK and Closed testing AAB with the latest timer, faces, name suggestions and holiday backgrounds | Both code 35 archives are verified. Android 15 upgraded 1.30 and resumed Training 2 of 3 with a matching saved-file hash | [Android 1.31 Closed testing candidate](PROJECT_PROGRESS.md#android-131-closed-testing-candidate--2026-12-08). User handles Play upload |
+| Increase structural difficulty across the campaign and add two existing Stage 1 pairs | Revision 33 adds one kiwi and one watermelon pair and ranks openings by the number of immediate alternative clears | [Planning difficulty and returning faces](PROJECT_PROGRESS.md#planning-difficulty-and-returning-faces--2026-12-08). Threefold perceived difficulty remains unverified |
+| Set the courier timer to 20 seconds initially, 30 seconds between appearances and a 10–16 second drop countdown | Campaign repeat waits adjust within 20–40 seconds. The drop draws from all seven integer durations | [Courier timing across campaign stages](PROJECT_PROGRESS.md#courier-timing-across-campaign-stages--2026-12-10) |
+| Add six Stage 1 faces and twenty gradual debuts through Stage 20 using original themed art | Revision 32 includes 26 playable faces and two reserve designs. All 1–20 debuts and seven later stress stages passed proof replay | [Expanded campaign palette](PROJECT_PROGRESS.md#expanded-campaign-palette--2026-12-08). Included in 1.31 |
+| Prefill the guest registration field with a random English name and number after the tutorial | Uses 100 name stems and a four-digit suffix. Players can confirm or edit the suggestion | [Guest registration name suggestions](PROJECT_PROGRESS.md#guest-registration-name-suggestions--2026-12-08). Godot checks passed. Included in 1.31 |
+| Start couriers at 40 seconds, carry a 30–70 second repeat interval, and restart the wait at 20 seconds for tools | Verified with 27 Godot checks before the shorter wait update | [Courier wait carries between passes](PROJECT_PROGRESS.md#courier-wait-carries-between-passes--2026-12-08) |
+| Apply the approved Christmas and Lunar New Year illustrations to the stage border and background | Replaced the standalone ornaments with full-stage artwork behind the tiles and controls | [Seasonal stage backgrounds](PROJECT_PROGRESS.md#seasonal-stage-backgrounds--2026-12-08). Two portrait sizes and 14 × 18 layout passed. Included in 1.31 |
 | Update the version and save the signed APK and Closed testing AAB | 1.30 code 34 saved and verified. Android 15 upgraded 1.29 and preserved audio settings | [Android 1.30 Closed testing candidate](PROJECT_PROGRESS.md#android-130-closed-testing-candidate--2026-12-08). Play upload and online stage entry remain unverified |
 | Add five date-gated Christmas and five Lunar New Year wallpapers plus matching stage ornaments | Both themes are packaged in 1.30. Date boundaries, weighted rotation and board clearance passed | [Christmas and Lunar New Year themes](PROJECT_PROGRESS.md#christmas-and-lunar-new-year-themes--2026-12-08). Android 15 showed the Christmas Home wallpaper |
 | Clean unused assets and generated files, and reduce Android size while preserving quality and version | Removed 96 files from the workspace and saved 1.53 MB in matched universal APK test exports. Four changed images match their previous decoded pixels | [Lossless media cleanup and Android size audit](PROJECT_PROGRESS.md#lossless-media-cleanup-and-android-size-audit--2026-12-08). Existing signed releases preserved |
@@ -18,7 +166,7 @@ Record each user-facing change here or link to its owning project note. Use [pro
 | Add a red last-second alert and local burst, enlarge the courier and dropped tiles, and favor harder safe placements | Visuals verified at three portrait sizes and on Android 15. Placement proved at Stages 1, 20 and 166 | [Courier red alert](PROJECT_PROGRESS.md#courier-red-alert--2026-12-07). Included in 1.29 |
 | Fit courier mascots on phone screens and redesign the five-second warning | Responsive sizing and compact progress badge verified at three portrait sizes | [Responsive courier and countdown](PROJECT_PROGRESS.md#responsive-courier-and-countdown--2026-12-07). Android device testing remains open |
 | Add a quiet five-second courier pair drop and three new mascots with both gaits | Campaign delivery, proof replay, and six GIF previews verified | [Courier pair drop](PROJECT_PROGRESS.md#courier-pair-drop--2026-12-07). Android verification and packaging remain open |
-| Raise difficulty from Stage 1, increase it in later stages, and add six distinct opening symbols | Six new pairs and revision 29 deeper chain templates implemented | [Same-seed results](PROJECT_PROGRESS.md#deep-campaign-chains--2026-12-07). The 10× and per-stage 40% difficulty targets remain open |
+| Raise difficulty from Stage 1 and suppress successive direct matches as players progress, especially at Stage 75 | Revision 31 targets the previous stage's profile and admits only verified clear routes. Six distinct opening symbols were added in revision 26 | [Adjacent-stage replay and save checks](PROJECT_PROGRESS.md#adjacent-stage-combo-curve--2026-12-08). The 10× and per-stage 40% difficulty targets remain open |
 | Bump the version and prepare the new soundtrack for Google Play Closed testing | 1.28 code 32 signed APK and AAB verified, including Android 15 upgrade | [Android 1.28 Closed testing candidate](PROJECT_PROGRESS.md#android-128-closed-testing-candidate--2026-12-07). Play upload and Android stage listening remain open |
 | Change the latest three campaign tracks to gentler, more distinct styles | Lounge jazz, acoustic waltz, and ambient piano play in the existing six-track rotation | [Softer campaign arrangements](PROJECT_PROGRESS.md#softer-campaign-arrangements--2026-12-07). Included in 1.28. Android listening remains open |
 | Add three Chinese-instrument tracks and play all six stage songs before repeating | Original music and persistent shuffle order verified in Godot | [Chinese-instrument campaign soundtrack](PROJECT_PROGRESS.md#chinese-instrument-campaign-soundtrack--2026-12-07). Android packaging and listening remain open |
